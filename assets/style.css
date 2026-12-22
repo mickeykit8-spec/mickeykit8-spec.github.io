@@ -744,3 +744,4 @@ html:not(.anim) .jy-n{background:#85CED1;border-color:#85CED1;color:#071430}
 .tw-hint{display:none;font-size:13px;color:var(--muted);margin:0 0 6px}
 @media (max-width:700px){.tw-hint{display:block}}
 @media (max-width:899px){section,section.band{padding-block:48px}}
+@media (min-width:1040px){.journey .wrap::before{grid-column:1/-1;margin-bottom:0}.journey .section-head{grid-column:1;grid-row:2}.journey .jy-list{grid-column:2;grid-row:2;margin-top:0}}
