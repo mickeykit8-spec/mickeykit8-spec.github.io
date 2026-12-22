@@ -1,11 +1,14 @@
 # Mickey SEO — ที่ปรึกษา SEO, AEO & GEO (AI Search) กรุงเทพฯ
 
-> Mickey (Pornparit Kittinuttakul) is a Bangkok-based SEO & AI Search consultant with 10+ years in digital marketing (former SEO Team Lead for 20+ client accounts; Traveloka; SHEIN; author of the Thai book "SEO 101"). He helps Thai and global brands rank on Google page 1 and get cited by ChatGPT, Perplexity and Google AI Overviews (SEO, AEO, GEO). Contact: mickeykit8@gmail.com
+> Mickey (Pornparit Kittinuttakul) is a Bangkok-based SEO & AI Search consultant with 10+ years in digital marketing (former SEO Team Lead at Convert Cake for 20+ client accounts; digital marketing and SEO at Traveloka; social media at SHEIN; author of the Thai book "SEO 101"). He helps Thai and global brands rank on Google page 1 and get cited by ChatGPT, Perplexity and Google AI Overviews (SEO, AEO, GEO). Contact: mickeykit8@gmail.com
 
 ## Services
-- [Monthly SEO + AEO + GEO (from THB 14,900/month)](https://mickeykit8-spec.github.io/seo-services/)
+- [Monthly SEO (from THB 14,900/month; GEO and AEO included from THB 24,900/month)](https://mickeykit8-spec.github.io/seo-services/)
 - [SEO Audit + 90-day plan (from THB 2,900)](https://mickeykit8-spec.github.io/seo-audit/)
 - [GEO & AEO — get recommended by ChatGPT and Google AI (AI Visibility Audit from THB 5,900)](https://mickeykit8-spec.github.io/geo-aeo/)
+- [Local SEO and Google Business Profile (part of monthly SEO)](https://mickeykit8-spec.github.io/local-seo/)
+- [English: SEO services in Bangkok](https://mickeykit8-spec.github.io/en/seo-services/)
+- [English: AI search optimization in Thailand](https://mickeykit8-spec.github.io/en/ai-search/)
 - [1-on-1 SEO coaching & team training (from THB 2,900)](https://mickeykit8-spec.github.io/seo-course/)
 
 ## Guides (Thai)
