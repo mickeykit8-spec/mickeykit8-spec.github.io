@@ -40,8 +40,9 @@
   if(btn&&nav){btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)})}
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(){
-      track('copy_email'); var t=b.getAttribute('data-copy'), label=b.textContent;
-      var done=function(){b.textContent='คัดลอกแล้ว ✓';setTimeout(function(){b.textContent=label},1800)};
+      track('copy_email'); var t=b.getAttribute('data-copy'), label=b.innerHTML;
+      var en=document.documentElement.lang==='en';
+      var done=function(){b.textContent=en?'Copied':'คัดลอกแล้ว';b.classList.add('done');setTimeout(function(){b.innerHTML=label;b.classList.remove('done')},1800)};
       if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){prompt('คัดลอกอีเมล',t)})}else{prompt('คัดลอกอีเมล',t)}
     });
   });
@@ -78,5 +79,6 @@
       document.querySelectorAll('video[data-auto]').forEach(function(v){vio.observe(v)});
     }
   } else document.querySelectorAll('.chart').forEach(function(el){el.classList.add('drawn')});
+  setTimeout(function(){document.querySelectorAll('.chart').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight) el.classList.add('drawn')})},2500);
   var y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();
 })();
