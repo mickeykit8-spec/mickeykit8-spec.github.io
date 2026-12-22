@@ -55,11 +55,28 @@
   });
   var m=document.querySelector('.m-cta'), c=document.getElementById('contact');
   if(m&&c&&'IntersectionObserver' in window){new IntersectionObserver(function(x){m.classList.toggle('off',x[0].isIntersecting)}).observe(c)}
-  // gentle reveal on scroll
-  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var els=document.querySelectorAll('main .section-head, main .svc, main .win, main .win-wide, main .stat, main .step, main .card, main .rel, main .cta, main .statement p.big');
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-    els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el)}});
-  }
+  // v4 motion: count up, draw charts, play loops only when seen
+  document.documentElement.classList.add('js');
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save=navigator.connection&&navigator.connection.saveData;
+  if('IntersectionObserver' in window){
+    var once=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting) return; var el=e.target; once.unobserve(el);
+      if(el.classList.contains('count')){
+        var to=+el.getAttribute('data-to'); if(calm||!to) return;
+        var t0=performance.now(), d=1100;
+        (function tick(now){var p=Math.min(1,(now-t0)/d); p=1-Math.pow(1-p,3);
+          el.textContent=Math.round(to*p).toLocaleString('en-US'); if(p<1) requestAnimationFrame(tick);})(t0);
+      } else el.classList.add('drawn');
+    })},{rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('.count[data-to], .chart').forEach(function(el){once.observe(el)});
+    if(!calm&&!save){
+      var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+        if(e.isIntersecting){ if(v.preload==='none') v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+        else v.pause();
+      })},{threshold:.2});
+      document.querySelectorAll('video[data-auto]').forEach(function(v){vio.observe(v)});
+    }
+  } else document.querySelectorAll('.chart').forEach(function(el){el.classList.add('drawn')});
   var y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();
 })();
