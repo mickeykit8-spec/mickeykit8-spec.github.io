@@ -59,7 +59,7 @@
   // v4 motion: count up, draw charts, play loops only when seen
   document.documentElement.classList.add('js');
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var save=navigator.connection&&navigator.connection.saveData;
+  var lite=navigator.connection&&navigator.connection.saveData;
   if('IntersectionObserver' in window){
     var once=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting) return; var el=e.target; once.unobserve(el);
@@ -72,7 +72,7 @@
     })},{rootMargin:'0px 0px -10% 0px'});
     document.querySelectorAll('.chart').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight*.9) el.classList.add('armed')});
     document.querySelectorAll('.count[data-to], .chart').forEach(function(el){once.observe(el)});
-    if(!calm&&!save){
+    if(!calm&&!lite){
       var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
         if(e.isIntersecting){ if(v.preload==='none') v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
         else v.pause();
