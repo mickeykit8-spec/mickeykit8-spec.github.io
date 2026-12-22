@@ -745,3 +745,17 @@ html:not(.anim) .jy-n{background:#85CED1;border-color:#85CED1;color:#071430}
 @media (max-width:700px){.tw-hint{display:block}}
 @media (max-width:899px){section,section.band{padding-block:48px}}
 @media (min-width:1040px){.journey .wrap::before{grid-column:1/-1;margin-bottom:0}.journey .section-head{grid-column:1;grid-row:2}.journey .jy-list{grid-column:2;grid-row:2;margin-top:0}}
+/* v8 round-2 fixes */
+details.faq summary{display:block;position:relative;padding-right:44px;text-wrap:pretty}
+details.faq summary::after{position:absolute;right:0;top:50%;margin-top:-20px;width:40px;height:40px}
+h1,h2,h3{text-wrap:pretty}
+.svc ul a{margin-block:-10px}
+.mail-line a,.note a,.consent a,main li>a{display:inline-block;padding-block:10px;margin-block:-10px}
+.mail-line{flex-wrap:nowrap}.mail-line a{min-width:0;overflow-wrap:anywhere}
+.copy-btn{border-color:var(--muted)}
+.hx :focus-visible,.cta :focus-visible,.site-foot :focus-visible,.cta-band :focus-visible,.quote-band :focus-visible{outline-color:#85CED1}
+.site-foot a:hover{color:#85CED1}
+.head-cta:hover{color:#fff}
+.svc:not(.feature) .btn-hot{background:transparent!important;color:#17666A!important;border:2px solid #17666A}
+.svc:not(.feature) .btn-hot:hover{background:#17666A!important;color:#fff!important}
+.ladder li span,table,.note{font-size:16px}
