@@ -10,7 +10,7 @@
   --link:#1A0DAB; --serp-url:#1E6B3A;
   --display:"Geist","Noto Sans Thai",system-ui,sans-serif;
   --sans:"Geist","Noto Sans Thai",-apple-system,"Segoe UI",sans-serif;
-  --mono:"Geist Mono","Noto Sans Thai",ui-monospace,Menlo,monospace;
+  --mono:"Geist","Noto Sans Thai",-apple-system,sans-serif;
   --radius:24px; --max:1320px; --ease:cubic-bezier(.2,.75,.2,1);
   color-scheme:light;
 }
@@ -319,3 +319,4 @@ tbody th{font-weight:500}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .win-wide .chip,.cta .chip,.svc.feature .chip{color:var(--on-dark-muted)}
+.eyebrow,.crumbs,.byline,.chip,.vs{font-variant-numeric:tabular-nums;letter-spacing:.01em}
