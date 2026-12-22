@@ -714,3 +714,6 @@ h1,h2,h3{font-weight:600}
 .pr-strip .more,.ladder a{display:inline-block;padding:10px 0}
 html:not(.anim) .jy-n{background:#85CED1;border-color:#85CED1;color:#071430}
 .book-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.rating-line.small{margin:18px 0 0;font-size:15px;color:var(--muted)}
+.rating-line.small b{display:inline!important;font-size:inherit!important;margin:0 6px 0 0!important;color:var(--ink)}
+.rating-line.small a{color:var(--ink);text-decoration-color:#17666A;text-decoration-thickness:2px}
