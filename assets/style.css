@@ -835,3 +835,5 @@ html[lang="th"] .hx h1{line-height:1.22}
 @media (min-width:960px){.st,.st:first-child{min-height:64vh}.st:last-child{min-height:52vh}}
 @media (max-width:759px){.consent{left:8px;right:8px;padding:10px 12px;gap:8px;font-size:13.5px}.consent p{flex-basis:100%;margin:0}.consent .btn{min-height:40px;padding:6px 14px;font-size:14px}}
 .book-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.hx-copy .hx-note{order:5}
+.quote-band .pull{grid-column:1/-1}
