@@ -585,3 +585,29 @@ details.faq summary::after{border:0;width:auto;height:auto;font-size:26px;color:
 .mailbox .hint{font-size:14px}
 .mail-line{color:var(--muted)!important}
 .more{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- v5 round 5 ---------- */
+@media (min-width:1100px){.win-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.win .x{font-size:clamp(80px,9vw,140px)}
+#work .section-head h2{font-size:clamp(30px,4.4vw,60px)!important}
+.rating-line{margin-top:18px;font-size:16px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.rating-line b{color:var(--ink);font-size:18px}
+.rating-line b::first-letter{color:var(--accent)}
+.rating-line a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.quote-band .wrap{grid-template-columns:minmax(0,1fr)!important}
+/* charts are drawn by default; only charts below the fold wait for scroll */
+.js .spark .l{stroke-dashoffset:0}
+.js .spark circle{opacity:1}
+.js .armed .spark .l{stroke-dashoffset:1}
+.js .armed .spark circle{opacity:0}
+.js .armed.drawn .spark .l{stroke-dashoffset:0}
+.js .armed.drawn .spark circle{opacity:1}
+/* rules stay inside the content column */
+.band .wrap{border-top:0}
+.band .wrap::before{content:"";display:block;border-top:1px solid var(--ink);margin-bottom:clamp(40px,5vw,64px);margin-top:calc(-1 * clamp(40px,5vw,64px))}
+section,section.band{padding-block:64px}
+@media (min-width:900px){section,section.band{padding-block:96px}}
+.hx{padding-block:clamp(36px,5vw,80px) clamp(36px,4vw,64px)}
+.quote-band{padding-top:72px}
+@media (max-width:479px){.ai-t{display:none}.ai{padding:10px 12px 40px}}
+.svc ul,.svc li{color:#374151}

@@ -70,6 +70,7 @@
           el.textContent=Math.round(to*p).toLocaleString('en-US'); if(p<1) requestAnimationFrame(tick);})(t0);
       } else el.classList.add('drawn');
     })},{rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('.chart').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight*.9) el.classList.add('armed')});
     document.querySelectorAll('.count[data-to], .chart').forEach(function(el){once.observe(el)});
     if(!calm&&!save){
       var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
