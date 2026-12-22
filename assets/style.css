@@ -512,7 +512,7 @@ html[lang="th"] .hx h1{letter-spacing:-.01em;line-height:1.2}
  .hx-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"copy demo" "proof demo";row-gap:36px}
  .hx-copy{grid-area:copy}.hx .demo{grid-area:demo;margin-top:8px}.hx .proofbar{grid-area:proof}}
 .hx .proofbar{margin:0;padding:18px 0 0}
-@media (max-width:1039px){.hx-copy .actions{order:0}}
+@media (max-width:1039px){.hx-copy .actions{order:3}}
 .dw{background:transparent;padding:0;box-shadow:none;color:#F5F6F8;border-radius:0}
 .dw-bar{margin-bottom:14px}
 .dw-bar span{font-size:13px;color:#C3CCDE;border-color:rgba(245,246,248,.3)}
