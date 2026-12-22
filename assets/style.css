@@ -759,3 +759,4 @@ h1,h2,h3{text-wrap:pretty}
 .svc:not(.feature) .btn-hot{background:transparent!important;color:#17666A!important;border:2px solid #17666A}
 .svc:not(.feature) .btn-hot:hover{background:#17666A!important;color:#fff!important}
 .ladder li span,table,.note{font-size:16px}
+@media (min-width:1040px){.prose.prose-2{max-width:none;columns:2;column-gap:64px}.prose.prose-2 h2{column-span:all}.prose.prose-2 h3{break-after:avoid}.prose.prose-2 p,.prose.prose-2 ul{break-inside:avoid}}
