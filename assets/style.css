@@ -815,3 +815,4 @@ html[lang="th"] .hx h1{line-height:1.22}
 .sx .pos span{height:auto;line-height:1.2}
 .sx .cite{background:#85CED1;color:#071430;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
 .sx-chart p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-grid>*{grid-area:auto!important;grid-column:1/-1!important;grid-row:auto!important}
