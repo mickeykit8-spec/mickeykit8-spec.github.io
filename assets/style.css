@@ -702,3 +702,5 @@ h1,h2,h3{font-weight:600}
  }
 }
 @media (prefers-reduced-motion:reduce){.anim .jy,.anim .jy-chart path{opacity:1!important;transform:none!important;transition:none!important;stroke-dashoffset:0!important}.jy-list::after{transform:none!important}}
+@media (max-width:759px){.consent{left:8px;right:8px;padding:10px 12px;gap:8px;font-size:13.5px}.consent p{flex-basis:100%;margin:0}.consent .btn{min-height:40px;padding:6px 14px;font-size:14px}}
+.hx h1 .nw:last-child{color:#85CED1}
