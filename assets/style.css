@@ -858,3 +858,5 @@ html[lang="th"] .hx h1{line-height:1.22}
  .hx .proofbar li{padding:6px 0 6px 16px}
  .hx .proofbar b{font-size:26px}
 }
+.sx-page{white-space:nowrap;flex:none}
+.sx-lbl{min-width:0;overflow:hidden}.sx-lbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
