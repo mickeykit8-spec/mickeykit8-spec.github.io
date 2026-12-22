@@ -16,6 +16,8 @@
 
 ## Guides (Thai)
 - [วิธีปักหมุด Google Map ให้ร้านค้า](https://mickeykit8-spec.github.io/blog/pak-mud-google-map/)
+- [What is AI Overview and how to get cited (Thai)](https://mickeykit8-spec.github.io/blog/ai-overview-kue-arai/)
+- [What is a backlink, good vs risky (Thai)](https://mickeykit8-spec.github.io/blog/backlink-kue-arai/)
 - [ทำ SEO ราคาเท่าไหร่ในไทย](https://mickeykit8-spec.github.io/blog/seo-raka/)
 - [AEO คืออะไร (Answer Engine Optimization)](https://mickeykit8-spec.github.io/blog/aeo-kue-arai/)
 - [GEO คืออะไร (Generative Engine Optimization)](https://mickeykit8-spec.github.io/blog/geo-kue-arai/)

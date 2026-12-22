@@ -19,5 +19,7 @@ https://mickeykit8-spec.github.io/en/ai-search/
 https://mickeykit8-spec.github.io/privacy/
 https://mickeykit8-spec.github.io/blog/pak-mud-google-map/
 https://mickeykit8-spec.github.io/blog/seo-raka/
+https://mickeykit8-spec.github.io/blog/ai-overview-kue-arai/
+https://mickeykit8-spec.github.io/blog/backlink-kue-arai/
 https://mickeykit8-spec.github.io/case-studies/agency-seo/
 https://mickeykit8-spec.github.io/case-studies/ai-app-seo/
