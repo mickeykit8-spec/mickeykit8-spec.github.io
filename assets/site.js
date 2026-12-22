@@ -2,7 +2,7 @@
 (function(){
   // Google Analytics loads only after the visitor accepts
   var GA_ID='G-ZMQT40XG8J', KEY='mickey-consent', en=document.documentElement.lang==='en';
-  var base=document.querySelector('script[src$="assets/site.js"]').getAttribute('src').replace('assets/site.js','');
+  var me=document.querySelector('script[src*="assets/site.js"]'), base=me?me.getAttribute('src').replace(/assets\/site\.js.*$/,''):'';
   function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}
   function save(v){try{localStorage.setItem(KEY,v)}catch(e){}}
   function load(){
