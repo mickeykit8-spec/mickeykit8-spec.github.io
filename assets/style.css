@@ -104,7 +104,7 @@ main > section.band{margin-inline:8px}
 @media (min-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:88px}}
 .stat{display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--ink)}
 .stat b{font-family:var(--display);font-size:clamp(48px,6vw,88px);font-weight:500;line-height:1;letter-spacing:-.04em}
-.stat span{font-size:15px;color:var(--muted);max-width:22ch}
+.stat>span{font-size:15px;color:var(--muted);max-width:22ch}
 
 /* services as a list */
 .svc-list{border-top:1px solid var(--ink)}
