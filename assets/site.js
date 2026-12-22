@@ -81,5 +81,16 @@
     }
   } else document.querySelectorAll('.chart').forEach(function(el){el.classList.add('drawn')});
   setTimeout(function(){document.querySelectorAll('.chart').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight) el.classList.add('drawn')})},2500);
+  // scroll story: each step sets the stage state (CSS does the motion)
+  var sx=document.querySelector('.sx'), steps=document.querySelectorAll('.st');
+  if(sx&&steps.length){
+    if('IntersectionObserver' in window){
+      var setS=function(n){sx.setAttribute('data-s',n);steps.forEach(function(st){st.classList.toggle('on',st.getAttribute('data-step')===String(n))})};
+      setS(1);
+      var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting) setS(e.target.getAttribute('data-step'))})},{rootMargin:'-58% 0px -30% 0px'});
+      steps.forEach(function(st){sio.observe(st)});
+      if(innerWidth>=960){ sio.disconnect(); sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting) setS(e.target.getAttribute('data-step'))})},{rootMargin:'-45% 0px -45% 0px'}); steps.forEach(function(st){sio.observe(st)}); }
+    } else document.documentElement.classList.add('no-io');
+  }
   var y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();
 })();
