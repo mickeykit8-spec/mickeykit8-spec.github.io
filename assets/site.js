@@ -81,5 +81,14 @@
     }
   } else document.querySelectorAll('.chart').forEach(function(el){el.classList.add('drawn')});
   setTimeout(function(){document.querySelectorAll('.chart').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight) el.classList.add('drawn')})},2500);
+  // light journey: steps light up as they enter the screen (no pinning)
+  var jys=document.querySelectorAll('.jy');
+  if(jys.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('anim');
+    var list=document.querySelector('.jy-list'), total=jys.length;
+    var jio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');
+      var n=document.querySelectorAll('.jy.in').length; if(list) list.style.setProperty('--jp',n/total);}})},{rootMargin:'0px 0px -25% 0px'});
+    jys.forEach(function(j){jio.observe(j)});
+  }
   var y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();
 })();
