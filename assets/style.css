@@ -273,3 +273,6 @@ tbody th{font-weight:600}
 
 .author img{flex:none;width:56px;height:56px;border-radius:50%}
 .me{width:132px;height:132px;border-radius:50%;box-shadow:6px 6px 0 var(--hi)}
+
+/* two plain sections in a row share one gap */
+section:not(.band):not(.hero) + section:not(.band):not([id="contact"]){padding-top:8px}
