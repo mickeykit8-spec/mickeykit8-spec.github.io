@@ -611,3 +611,9 @@ section,section.band{padding-block:64px}
 .quote-band{padding-top:72px}
 @media (max-width:479px){.ai-t{display:none}.ai{padding:10px 12px 40px}}
 .svc ul,.svc li{color:#374151}
+.demo{--t:-5.2s}
+.rating-line{display:block}
+.rating-line a{margin-left:10px}
+.spark circle{fill:var(--accent)!important;r:6px}
+.cta-band .wrap{justify-content:flex-start!important}
+.quote-band{padding-bottom:0}
