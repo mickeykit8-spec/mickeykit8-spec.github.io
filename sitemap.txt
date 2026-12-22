@@ -2,8 +2,6 @@ https://mickeykit8-spec.github.io/
 https://mickeykit8-spec.github.io/seo-services/
 https://mickeykit8-spec.github.io/geo-aeo/
 https://mickeykit8-spec.github.io/local-seo/
-https://mickeykit8-spec.github.io/seo-writing/
-https://mickeykit8-spec.github.io/backlink/
 https://mickeykit8-spec.github.io/tools/word-counter/
 https://mickeykit8-spec.github.io/seo-audit/
 https://mickeykit8-spec.github.io/seo-course/
