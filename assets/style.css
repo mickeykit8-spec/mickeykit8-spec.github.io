@@ -704,3 +704,13 @@ h1,h2,h3{font-weight:600}
 @media (prefers-reduced-motion:reduce){.anim .jy,.anim .jy-chart path{opacity:1!important;transform:none!important;transition:none!important;stroke-dashoffset:0!important}.jy-list::after{transform:none!important}}
 @media (max-width:759px){.consent{left:8px;right:8px;padding:10px 12px;gap:8px;font-size:13.5px}.consent p{flex-basis:100%;margin:0}.consent .btn{min-height:40px;padding:6px 14px;font-size:14px}}
 .hx h1 .nw:last-child{color:#85CED1}
+/* v8 review fixes */
+.cta-band .btn-hot,.svc .btn-hot,.book-line .btn-hot{background:#17666A!important;color:#fff!important}
+.cta-band .btn-hot:hover,.svc .btn-hot:hover,.book-line .btn-hot:hover{background:#0F5154!important}
+.copy-btn{min-width:44px;min-height:44px}
+@media (max-width:759px){.consent .btn{min-height:44px}}
+.clients a{display:inline-block;padding:8px 0}
+.site-foot a{display:inline-block;padding:8px 0}
+.pr-strip .more,.ladder a{display:inline-block;padding:10px 0}
+html:not(.anim) .jy-n{background:#85CED1;border-color:#85CED1;color:#071430}
+.book-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
