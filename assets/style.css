@@ -722,3 +722,25 @@ html:not(.anim) .jy-n{background:#85CED1;border-color:#85CED1;color:#071430}
 .team-price h3{margin:0 0 6px;font-size:18px}
 .team-price p{margin:0}
 .team-price p+p{margin-top:4px;font-size:14px}
+/* v8 round-1 fixes */
+.hx-grid{grid-template-columns:minmax(0,1fr)}
+@media (max-width:440px){.brand{font-size:16px;gap:8px;min-width:0}.brand .dot{width:28px;height:28px}.head-cta{padding:8px 12px;font-size:14px}.menu-btn,.nav-toggle{padding-inline:12px}}
+@media (max-width:480px){.hx h1 .nw{white-space:normal}}
+.svc.feature .btn-hot,.svc.feature a.btn-hot{color:#fff!important}
+.btn-line{border:2px solid #047A34}
+.mailbox .btn-ghost{width:100%;justify-content:center}
+.rating-line a,.svc ul a,.clients a,.ladder a{display:inline-block;padding:10px 0}
+.site-foot a{padding:12px 0}
+.cite{font-size:12.5px}
+.card ul{font-size:16px}
+.svc .go .btn{white-space:nowrap}
+@media (max-width:759px){.jy-chart svg{display:none}}
+@media (min-width:1040px){
+ .journey .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;align-items:start}
+ .journey .section-head{position:sticky;top:110px}
+ .jy-list{max-width:none}
+ .faq-grid{max-width:none;grid-template-columns:1fr 1fr!important;column-gap:56px}
+}
+.tw-hint{display:none;font-size:13px;color:var(--muted);margin:0 0 6px}
+@media (max-width:700px){.tw-hint{display:block}}
+@media (max-width:899px){section,section.band{padding-block:56px}}
