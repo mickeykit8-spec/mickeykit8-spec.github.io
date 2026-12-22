@@ -502,3 +502,6 @@ html[lang="th"] .hx h1{letter-spacing:-.01em;line-height:1.2}
 .step::after{content:"";position:absolute;top:8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
 @media (min-width:1040px){.steps::before{content:"";position:absolute;top:14px;left:7px;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--line))}}
 .step::before{font-size:15px!important;font-weight:600!important;letter-spacing:0!important;margin-bottom:2px!important;color:var(--muted)!important;font-family:var(--sans)!important}
+@media (min-width:900px){section{padding-block:96px}}
+#work{padding-bottom:0}
+.roles li{padding:6px 18px 6px 14px}
