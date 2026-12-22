@@ -9,6 +9,7 @@
 - [Local SEO and Google Business Profile (part of monthly SEO)](https://mickeykit8-spec.github.io/local-seo/)
 - [SEO article writing in Thai and English (from THB 2,900 per article)](https://mickeykit8-spec.github.io/seo-writing/)
 - [White-hat backlinks through Digital PR (audit THB 3,900; monthly from THB 14,900)](https://mickeykit8-spec.github.io/backlink/)
+- [Free tool: Thai and English word and character counter](https://mickeykit8-spec.github.io/tools/word-counter/)
 - [English: SEO services in Bangkok](https://mickeykit8-spec.github.io/en/seo-services/)
 - [English: AI search optimization in Thailand](https://mickeykit8-spec.github.io/en/ai-search/)
 - [1-on-1 SEO coaching & team training (from THB 2,900)](https://mickeykit8-spec.github.io/seo-course/)

@@ -227,3 +227,6 @@ tr.hl th{background:var(--accent-soft)}
 .res div{border-top:2px solid var(--accent);padding-top:12px}
 .res b{display:block;font-family:var(--display);font-size:26px;line-height:1.25}
 .res span{font-size:14.5px;color:var(--muted)}
+
+.author img{flex:none;width:56px;height:56px}
+.me{width:148px;height:148px}
