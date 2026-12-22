@@ -47,7 +47,7 @@ p{margin:0;text-wrap:pretty}
 .prose a,.card a,.answer a,.note a,.toc a{text-decoration-color:var(--accent);text-decoration-thickness:2px}
 
 /* header */
-.site-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.site-head{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.92);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .site-head .wrap{display:flex;align-items:center;gap:12px;padding-block:14px;min-height:68px}
 .brand{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:18px;letter-spacing:-.02em;margin-right:auto}
 .brand .dot{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:600}
@@ -860,3 +860,9 @@ html[lang="th"] .hx h1{line-height:1.22}
 }
 .sx-page{white-space:nowrap;flex:none}
 .sx-lbl{min-width:0;overflow:hidden}.sx-lbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* final round */
+.sx .pos span{transform:none}
+.sx[data-s="6"] .sx-lbl .lo{opacity:1}.sx[data-s="6"] .sx-lbl .hi{opacity:0}
+.sx[data-s="6"] .sx-rows{opacity:.35;transition:opacity .5s}
+.sx-chart p b+span{color:#85CED1}
+.sx-chart p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
