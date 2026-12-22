@@ -5,7 +5,7 @@
 ## Services
 - [Monthly SEO (from THB 14,900/month; GEO and AEO included from THB 24,900/month)](https://mickeykit8-spec.github.io/seo-services/)
 - [SEO Audit + 90-day plan (from THB 2,900)](https://mickeykit8-spec.github.io/seo-audit/)
-- [GEO & AEO — get recommended by ChatGPT and Google AI (AI Visibility Audit from THB 5,900)](https://mickeykit8-spec.github.io/geo-aeo/)
+- [AI SEO: AIO, GEO & AEO — get recommended by ChatGPT and Google AI (AI Visibility Audit from THB 5,900)](https://mickeykit8-spec.github.io/geo-aeo/)
 - [Local SEO and Google Business Profile (part of monthly SEO)](https://mickeykit8-spec.github.io/local-seo/)
 - [English: SEO services in Bangkok](https://mickeykit8-spec.github.io/en/seo-services/)
 - [English: AI search optimization in Thailand](https://mickeykit8-spec.github.io/en/ai-search/)
