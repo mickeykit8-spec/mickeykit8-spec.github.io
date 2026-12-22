@@ -55,5 +55,11 @@
   });
   var m=document.querySelector('.m-cta'), c=document.getElementById('contact');
   if(m&&c&&'IntersectionObserver' in window){new IntersectionObserver(function(x){m.classList.toggle('off',x[0].isIntersecting)}).observe(c)}
+  // gentle reveal on scroll
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var els=document.querySelectorAll('main .section-head, main .svc, main .win, main .win-wide, main .stat, main .step, main .card, main .rel, main .cta, main .statement p.big');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el)}});
+  }
   var y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();
 })();
