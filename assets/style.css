@@ -434,7 +434,7 @@ tbody th{font-weight:500}
 .g b{position:absolute;top:24px;left:0;right:0;text-align:center;font-family:var(--display);font-size:26px;font-weight:600;color:#F5F6F8;letter-spacing:-.02em}
 .g span{font-size:11.5px;color:#C3CCDE;white-space:nowrap}
 .gauges p{flex-basis:100%;margin:2px 0 0;font-size:11px;color:#8E9AB6}
-@media (max-width:599px){.dw{transform:none}.gauges{position:relative;left:auto;bottom:auto;margin:-28px 12px 0;max-width:none;justify-content:center}.demo{padding-bottom:0}}
+@media (max-width:599px){.dw{transform:none}.gauges{position:relative;left:auto;bottom:auto;margin:14px 0 0;max-width:none;justify-content:center}.demo{padding-bottom:0}}
 .chart .spark .l{animation:none}
 @media (prefers-reduced-motion:reduce){
  .hx-bg i,.typed,.caret,.ai .ln,.cite,.r,.you .pos span,.g .val{animation:none!important}
