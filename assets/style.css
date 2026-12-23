@@ -818,7 +818,9 @@ h1,h2,h3{text-wrap:pretty}
 .win .did li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--aqua)}
 .pubs-box{border-top:1px solid var(--line);padding-top:12px}
 .pubs-h{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.pubs{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 0;font-size:15px;line-height:1.6;color:var(--ink)}
+.pubs{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;line-height:1.6;color:var(--ink)}
 .pubs li{white-space:nowrap}
-.pubs li+li::before{content:"·";margin:0 8px;color:var(--muted)}
 .case dd .pubs{font-size:inherit}
+.win-ith .ith-a,.win-ith .ith-b{display:flex;flex-direction:column;gap:14px}
+.win-ith .ith-b{flex:1}
+@media (min-width:900px){.win-ith{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 56px;align-items:start}.win-ith .ith-b{padding-top:6px}.win-ith .pubs-box{border-top:0;padding-top:0}.win-ith .pubs{font-size:17px;gap:8px 22px}}
