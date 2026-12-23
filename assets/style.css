@@ -767,3 +767,4 @@ h1,h2,h3{text-wrap:pretty}
 .band .card{background:var(--surface)}
 .card p a,td a{display:inline-block;padding-block:10px;margin-block:-10px}
 @media (max-width:420px){.mail-line .ml-label{display:none}.mail-line{flex-wrap:nowrap}.mail-line a{font-size:15px}}
+@media (min-width:860px){.cta{align-items:center}}
