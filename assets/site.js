@@ -107,7 +107,7 @@
       if(document.hidden||!seen) return;
       var a=els[i]; i=(i+1)%els.length; var b=els[i];
       a.classList.remove('cur','in'); a.classList.add('out');
-      setTimeout(function(){a.classList.remove('out');b.classList.add('cur','in')},190);
+      setTimeout(function(){a.classList.remove('out');b.classList.add('cur','in');setTimeout(function(){b.classList.remove('in')},360)},190);
     }
     t=setInterval(step,2600);
     if('IntersectionObserver' in window) new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(h);
