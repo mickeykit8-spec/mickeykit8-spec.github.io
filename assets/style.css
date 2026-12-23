@@ -811,3 +811,14 @@ h1,h2,h3{text-wrap:pretty}
 .ba-range{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
 .ba-range:focus-visible+.ba-handle span{outline:3px solid #17666A;outline-offset:3px}
 .ba figcaption{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.5}
+
+/* THAT IS ITH case card */
+.win .did{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.win .did li{position:relative;padding-left:20px}
+.win .did li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.pubs-box{border-top:1px solid var(--line);padding-top:12px}
+.pubs-h{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pubs{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 0;font-size:15px;line-height:1.6;color:var(--ink)}
+.pubs li{white-space:nowrap}
+.pubs li+li::before{content:"·";margin:0 8px;color:var(--muted)}
+.case dd .pubs{font-size:inherit}
