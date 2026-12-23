@@ -760,3 +760,9 @@ h1,h2,h3{text-wrap:pretty}
 .svc:not(.feature) .btn-hot:hover{background:#17666A!important;color:#fff!important}
 .ladder li span,table,.note{font-size:16px}
 @media (min-width:1040px){.prose.prose-2{max-width:none;columns:2;column-gap:64px}.prose.prose-2 h2{column-span:all}.prose.prose-2 h3{break-after:avoid}.prose.prose-2 p,.prose.prose-2 ul{break-inside:avoid}}
+/* v8 round-3 fixes */
+.mail-line{flex-wrap:wrap}.mail-line a{white-space:nowrap;overflow-wrap:normal}
+.chart{background:none;padding-top:0}
+.chart .spark{background-image:linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:100% 30px;background-position:0 4px}
+.band .card{background:var(--surface)}
+.card p a,td a{display:inline-block;padding-block:10px;margin-block:-10px}
