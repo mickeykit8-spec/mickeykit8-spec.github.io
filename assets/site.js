@@ -101,10 +101,14 @@
     var box=line.querySelector('.flip'), h=line.closest('h1'); if(!box||!h||still) return;
     var words=box.getAttribute('data-words').split('|'), els=words.map(function(w){var s=document.createElement('span');s.className='fw';s.setAttribute('data-w',w);box.appendChild(s);return s});
     els[0].classList.add('cur'); line.classList.add('on');
-    if(box.getBoundingClientRect().width>h.getBoundingClientRect().width+1){line.classList.remove('on');return}
+    var fits=true;
+    function check(){line.classList.add('on'); fits=box.getBoundingClientRect().width<=h.getBoundingClientRect().width+1;
+      if(!fits){line.classList.remove('on'); els.forEach(function(e){e.classList.remove('cur','in','out')}); els[0].classList.add('cur'); i=0}}
     var i=0, t=null, seen=true;
+    check(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(check);
+    var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(check,150)});
     function step(){
-      if(document.hidden||!seen) return;
+      if(document.hidden||!seen||!fits) return;
       var a=els[i]; i=(i+1)%els.length; var b=els[i];
       a.classList.remove('cur','in'); a.classList.add('out');
       setTimeout(function(){a.classList.remove('out');b.classList.add('cur','in');setTimeout(function(){b.classList.remove('in')},360)},190);
