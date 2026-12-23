@@ -768,3 +768,14 @@ h1,h2,h3{text-wrap:pretty}
 .card p a,td a{display:inline-block;padding-block:10px;margin-block:-10px}
 @media (max-width:420px){.mail-line .ml-label{display:none}.mail-line{flex-wrap:nowrap}.mail-line a{font-size:15px}}
 @media (min-width:860px){.cta{align-items:center}}
+
+/* THAT IS ITH case card */
+.win .did{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.win .did li{position:relative;padding-left:20px}
+.win .did li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.pubs-box{border-top:1px solid var(--line);padding-top:12px}
+.pubs-h{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pubs{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 0;font-size:15px;line-height:1.6;color:var(--ink)}
+.pubs li{white-space:nowrap}
+.pubs li+li::before{content:"·";margin:0 8px;color:var(--muted)}
+.case dd .pubs{font-size:inherit}
