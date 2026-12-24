@@ -1,7 +1,12 @@
 https://mickeykit8-spec.github.io/
+https://mickeykit8-spec.github.io/seo-101/seo-kue-arai/
+https://mickeykit8-spec.github.io/seo-101/keyword-research/
+https://mickeykit8-spec.github.io/seo-101/on-page-seo/
+https://mickeykit8-spec.github.io/seo-101/backlink-dofollow-nofollow/
 https://mickeykit8-spec.github.io/seo-services/
 https://mickeykit8-spec.github.io/geo-aeo/
 https://mickeykit8-spec.github.io/local-seo/
+https://mickeykit8-spec.github.io/tools/
 https://mickeykit8-spec.github.io/tools/word-counter/
 https://mickeykit8-spec.github.io/seo-audit/
 https://mickeykit8-spec.github.io/seo-course/
@@ -21,3 +26,8 @@ https://mickeykit8-spec.github.io/blog/ai-overview-kue-arai/
 https://mickeykit8-spec.github.io/blog/backlink-kue-arai/
 https://mickeykit8-spec.github.io/case-studies/agency-seo/
 https://mickeykit8-spec.github.io/case-studies/ai-app-seo/
+https://mickeykit8-spec.github.io/library/
+https://mickeykit8-spec.github.io/glossary/
+https://mickeykit8-spec.github.io/seo-101/aio-geo/
+https://mickeykit8-spec.github.io/seo-101/review/
+https://mickeykit8-spec.github.io/seo-101/your-page/

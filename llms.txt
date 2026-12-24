@@ -12,6 +12,8 @@
 - [เครื่องมือ SEO ฟรี: ตรวจ Title/Meta, แยก Search Intent, FAQ Schema, URL](https://mickeykit8-spec.github.io/tools/)
 - [คลังศัพท์ SEO ภาษาไทย](https://mickeykit8-spec.github.io/glossary/)
 - [AIO, AEO และ GEO พร้อมเช็กลิสต์ 10 ข้อ](https://mickeykit8-spec.github.io/seo-101/aio-geo/)
+- [ทบทวน SEO วันละ 3 ข้อ](https://mickeykit8-spec.github.io/seo-101/review/)
+- [ด่านพิเศษ: ตรวจ SEO หน้าเว็บของคุณเอง](https://mickeykit8-spec.github.io/seo-101/your-page/)
 
 ## Services
 - [Monthly SEO, AEO and GEO package (THB 20,000/month excl. VAT for 6 months, paid monthly, leave early with 1 month's notice, tax invoice available: 60 articles, 5 topic hubs, technical SEO, AI visibility tracking)](https://mickeykit8-spec.github.io/seo-services/)
