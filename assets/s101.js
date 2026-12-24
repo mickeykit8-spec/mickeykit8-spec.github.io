@@ -36,12 +36,14 @@ function render(){
  $$('.prog-steps li[data-t]').forEach(function(li){var id=li.getAttribute('data-t'),t=$('[data-task="'+id+'"]'); li.classList.toggle('ok',REPLAY?!!(t&&t.classList.contains('won')):!!S.tasks[id])});
  var cert=$('.cert'); if(cert){cert.classList.toggle('open',d>=4); var nm=$('#cname'); var ok=d>=4&&nm&&nm.value.trim(); $$('[data-cert-dl],[data-cert-copy]').forEach(function(b){b.disabled=!ok})}
  var bl=+document.body.getAttribute('data-level'); if(bl)$$('[data-replay]').forEach(function(b){b.hidden=!lvXp(bl)});
- $$('[data-next-cta]').forEach(function(a){if(d>=4){a.setAttribute('href',base+'certificate/'); a.innerHTML='รับใบประกาศ'}});
+ var BL0=+document.body.getAttribute('data-level'); $$('[data-next-cta]').forEach(function(a){if(d>=4&&(!BL0||BL0>=4)){a.setAttribute('href',base+'certificate/'); a.innerHTML='รับใบประกาศ'}});
  var BL=+document.body.getAttribute('data-level'); if(BL)document.body.classList.toggle('lvdone',!REPLAY&&lvDone(BL));
+ $$('.kw').forEach(function(k){var b=k.closest('[data-task]'); if(b&&S.tasks[b.getAttribute('data-task')]){var o=$('[data-say-out]',b); if(o&&o.textContent==='แตะคำไหนก็ได้เพื่อเริ่ม')o.textContent='ดูครบทุกคำแล้ว แตะคำไหนก็ได้เพื่อเทียบอีกครั้ง'}});
+ $$('[data-cert-dl]').forEach(function(x){if(x.dataset.made)x.lastChild.textContent=' ดาวน์โหลดอีกครั้ง'});
  $$('[data-name-out]').forEach(function(e){if(S.name)e.textContent=S.name});
  if(!REPLAY)$$('[data-done-text]').forEach(function(p){var l=+p.getAttribute('data-done-lv'); if(lvDone(l)&&!p.dataset.orig){p.dataset.orig=p.textContent; p.textContent=p.getAttribute('data-done-text')}});
  if(document.body.getAttribute('data-page')==='certificate')$$('[data-continue]').forEach(function(a){a.hidden=d>=4});
- set('[data-cert-state]',d>=4?'ผ่านครบ 4 ด่านแล้ว พิมพ์ชื่อของคุณเพื่อรับใบประกาศ':'ผ่านแล้ว '+d+' จาก 4 ด่าน');
+ set('[data-cert-state]',d>=4?(S.name?'ใบประกาศของคุณพร้อมแล้ว':'ผ่านครบ 4 ด่านแล้ว พิมพ์ชื่อของคุณเพื่อรับใบประกาศ'):'ผ่านแล้ว '+d+' จาก 4 ด่าน');
 }
 var say=$('p.bubble[data-say]'), small=window.matchMedia&&matchMedia('(max-width:1059px)');
 function talk(t,m,quiet){if(say)say.textContent=t; if(!quiet&&small&&small.matches&&document.body.getAttribute('data-level')&&say&&say.getBoundingClientRect().bottom<70)coach(t,m); $$('.mascot').forEach(function(b){b.classList.remove('happy','cheer','think','sad'); if(m){void b.getBoundingClientRect(); b.classList.add(m)}})}
@@ -164,10 +166,10 @@ function drawCert(){var c=document.createElement('canvas'); c.width=1200; c.heig
  g.font='500 30px Anuphan,sans-serif'; g.fillStyle='#4A4843'; g.fillText('ใบประกาศนี้มอบให้',600,420);
  g.fillStyle='#1E1E1E'; g.font='700 60px Anuphan,sans-serif'; g.fillText(S.name||'',600,500); g.fillRect(330,526,540,5);
  g.font='500 28px Anuphan,sans-serif'; g.fillStyle='#4A4843'; g.fillText('ผ่าน SEO 101: ผจญภัยโลกการค้นหา ครบ 4 ด่าน 360 XP',600,590);
- g.fillStyle='#1E1E1E'; g.font='700 26px Anuphan,sans-serif'; g.fillText('ออกให้เมื่อ '+new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'}),600,648); g.font='500 24px Anuphan,sans-serif'; g.fillStyle='#4A4843'; g.fillText('Mickey (Pornparit K.) ที่ปรึกษา SEO · mickeyseo',600,690); return c}
+ g.fillStyle='#1E1E1E'; g.font='700 26px Anuphan,sans-serif'; g.fillText('ออกให้เมื่อ '+new Date().toLocaleDateString('th-TH-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'}),600,648); g.font='500 24px Anuphan,sans-serif'; g.fillStyle='#4A4843'; g.fillText('Mickey (Pornparit K.) ที่ปรึกษา SEO · mickeyseo',600,690); return c}
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-var dl=$('[data-cert-dl]'); if(dl)dl.addEventListener('click',function(){var c=drawCert(),u=c.toDataURL('image/png'); if(prev){prev.src=u; prev.hidden=false; var cw=prev.closest('.certw'); if(cw)cw.classList.add('made')}
- var a=document.createElement('a'); a.href=u; a.download='seo101-master.png'; document.body.appendChild(a); a.click(); a.remove(); if(msg)msg.textContent='สร้างใบประกาศแล้ว ถ้าไฟล์ไม่ดาวน์โหลดเอง กดค้างที่รูปใบประกาศเพื่อบันทึก'});
+var dl=$('[data-cert-dl]'); if(dl)dl.addEventListener('click',function(){var c=drawCert(),u=c.toDataURL('image/png'); if(prev){prev.src=u; prev.hidden=false; var bt=$('[data-cert-dl]'); if(bt){bt.dataset.made=1; bt.lastChild.textContent=' ดาวน์โหลดอีกครั้ง'} var cw=prev.closest('.certw'); if(cw)cw.classList.add('made')}
+ var a=document.createElement('a'); a.href=u; a.download='seo101-master.png'; document.body.appendChild(a); a.click(); a.remove(); if(msg)msg.textContent='สร้างใบประกาศแล้ว ถ้าไฟล์ไม่ดาวน์โหลดเอง '+(matchMedia('(hover:hover)').matches?'คลิกขวาที่รูปใบประกาศเพื่อบันทึก':'กดค้างที่รูปใบประกาศเพื่อบันทึก')+''});
 var cp=$('[data-cert-copy]'); if(cp)cp.addEventListener('click',function(){copy((S.name||'ฉัน')+' เรียนจบ SEO 101: ผจญภัยโลกการค้นหา ครบ 4 ด่านแล้ว เรียนฟรีที่ '+location.origin+location.pathname.replace(/certificate\/.*$/,''),cp)});
 if(document.fonts&&document.fonts.load){document.fonts.load('700 20px Anuphan');document.fonts.load('700 20px "Space Grotesk"')}
 restore(); $$('[data-task] .lrow').forEach(function(r){juice(r.closest('[data-task]'))}); health(); render(); $$('.tabs').forEach(function(g){filter(g.getAttribute('data-for'))}); $$('[data-q-for]').forEach(function(i){filter(i.getAttribute('data-q-for'))});
@@ -177,4 +179,4 @@ else if(say&&xp()){talk(done()>=4?'ผ่านครบแล้ว! อย่�
 set('[data-y]',new Date().getFullYear());
 })();
 
-(function(){var t=document.querySelectorAll('[data-today]');for(var i=0;i<t.length;i++)t[i].textContent=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'})})();
+(function(){var t=document.querySelectorAll('[data-today]');for(var i=0;i<t.length;i++)t[i].textContent=new Date().toLocaleDateString('th-TH-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'})})();
