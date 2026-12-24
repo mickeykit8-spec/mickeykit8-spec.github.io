@@ -250,7 +250,7 @@ section{padding:56px 0}
 .acc .body{padding:4px 16px 16px;border-top:2px dashed rgba(30,30,30,.25);margin:0 0 0}
 .acc ol{margin:12px 0 0;padding-left:22px;display:grid;gap:6px}
 .kv{display:grid;gap:10px;margin-top:14px}
-.kv div{border:1.5px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:15px}
+.kv div{border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:15px}
 .kv b{display:block;font-size:13.5px}
 .kv .m b{color:#1F7A2E}.kv .w b{color:#B23A22}
 @media (min-width:700px){.kv{grid-template-columns:1fr 1fr}}
@@ -468,7 +468,7 @@ h1,h2,h3{text-wrap:balance}
 .acc .meta .cat-start{background:var(--lime)}.acc .meta .cat-tech{background:var(--cobalt2)}.acc .meta .cat-content{background:var(--coral2)}.acc .meta .cat-links{background:#FFF1C7}.acc .meta .cat-measure{background:#EBE4FF}
 .side .live{display:none}
 @media (min-width:1060px){.side .live{display:block}}
-@media (max-width:1059px){.side{order:-1}.side .more{display:none}.side .box{padding:14px}.prog-steps{display:flex;flex-wrap:wrap;gap:6px}.prog-steps a{padding:5px 10px;border:1.5px solid var(--ink);border-radius:999px;font-size:14px}.prog-steps i{width:18px;height:18px}.side h3{display:none}}
+@media (max-width:1059px){body[data-level] .side{order:-1}.side .more{display:none}body[data-level] .side .box{padding:14px}.prog-steps{display:flex;flex-wrap:wrap;gap:6px}.prog-steps a{padding:5px 10px;border:1.5px solid var(--ink);border-radius:999px;font-size:14px}.prog-steps i{width:18px;height:18px}body[data-level] .side h3{display:none}}
 .coach{position:fixed;left:10px;right:10px;bottom:calc(var(--bn) + 10px);z-index:62;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;padding:8px 14px 8px 8px;border:2px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:var(--sh);font-size:15px;line-height:1.45;animation:pop .25s}
 .coach .mascot{width:44px;height:44px;flex:none}
 @media (min-width:1060px){.coach{display:none}}
@@ -500,3 +500,9 @@ h1,h2,h3{text-wrap:balance}
 .qc .ft .btn{width:100%}
 .qc .ft .link{text-align:center;order:2}
 .replay{background:transparent;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:15px}
+
+/* round 4 fixes */
+.replaying .task:not(.won) .th .x{font-size:0}
+.replaying .task:not(.won) .th .x::after{content:"รอบทวน";font-size:13.5px}
+.certw{align-items:start}
+.certw.made .cert{display:none}
