@@ -25,7 +25,7 @@ function render(){
  for(var l=1;l<=4;l++){
   var q=$('.qn[data-q="'+l+'"]'),c=$('[data-chip="'+l+'"]'),b=$('[data-go="'+l+'"]');
   if(q)q.classList.toggle('done',lvDone(l));
-  var st=lvDone(l)?2:(lvXp(l)?1:0); if(c){c.className='st8'+(st===2?' ok':(l===n?' now':''));c.textContent=st===2?'ผ่านแล้ว':(st===1?'กำลังเล่น':(l===n?(x?'ด่านต่อไป':'เริ่มที่นี่'):'เปิดแล้ว'))}
+  var st=lvDone(l)?2:(lvXp(l)?1:0); if(c){c.className='st8'+(st===2?' ok':(l===n?' now':''));c.textContent=st===2?'ผ่านแล้ว':(l===n?(st===1?'กำลังเล่น':(x?'ด่านต่อไป':'เริ่มที่นี่')):(st===1?'เล่นไปบางส่วน':'เปิดแล้ว'))}
   if(b)b.firstChild.nodeValue=st===2?'เล่นอีกครั้ง ':(st===1?'เล่นต่อ ':'เล่น ');
   set('[data-lvxp="'+l+'"]',lvXp(l)+' / '+lvMax(l));
  }
@@ -37,7 +37,7 @@ function render(){
  set('[data-cert-state]',d>=4?'ผ่านครบ 4 ด่านแล้ว พิมพ์ชื่อของคุณเพื่อรับใบประกาศ':'ผ่านแล้ว '+d+' จาก 4 ด่าน');
 }
 var say=$('p.bubble[data-say]'), small=window.matchMedia&&matchMedia('(max-width:1059px)');
-function talk(t,m,quiet){if(say)say.textContent=t; if(!quiet&&small&&small.matches&&document.body.getAttribute('data-level'))coach(t,m); $$('.mascot').forEach(function(b){b.classList.remove('happy','cheer','think','sad'); if(m){void b.getBoundingClientRect(); b.classList.add(m)}})}
+function talk(t,m,quiet){if(say)say.textContent=t; if(!quiet&&small&&small.matches&&document.body.getAttribute('data-level')&&say&&say.getBoundingClientRect().bottom<70)coach(t,m); $$('.mascot').forEach(function(b){b.classList.remove('happy','cheer','think','sad'); if(m){void b.getBoundingClientRect(); b.classList.add(m)}})}
 function coach(t,m){var o=$('.coach'); if(o)o.parentNode.removeChild(o); var c=document.createElement('div'); c.className='coach'; c.setAttribute('role','status'); var mm=$('.side .mascot'); if(mm){var k=mm.cloneNode(true); k.removeAttribute('data-live'); k.setAttribute('class','mascot'+(m?' '+m:'')); c.appendChild(k)} var sp=document.createElement('span'); sp.textContent=t; c.appendChild(sp); document.body.appendChild(c); clearTimeout(coach.t); coach.t=setTimeout(function(){if(c.parentNode)c.parentNode.removeChild(c)},3400)}
 function toast(t){var o=$('.toast'); if(o)o.remove(); var e=document.createElement('div'); e.className='toast'; e.setAttribute('role','status'); e.textContent=t; document.body.appendChild(e); setTimeout(function(){e.remove()},3200)}
 function floatXp(n,el){if(!el)return; var r=el.getBoundingClientRect(),f=document.createElement('span'); f.className='xpf'; f.textContent='+'+n+' XP'; f.style.left=Math.max(8,Math.min(innerWidth-100,r.left+r.width/2-40))+'px'; f.style.top=Math.max(76,r.top-12)+'px'; document.body.appendChild(f); setTimeout(function(){f.remove()},1200)}
@@ -49,17 +49,21 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(functio
 function lvOf(id){for(var l in TASKS)if(id in TASKS[l])return +l;return 0}
 function award(id,el){
  if(S.tasks[id])return; var l=lvOf(id),n=TASKS[l][id]; S.tasks[id]=1; save(); floatXp(n,el); confetti(26);
- if(lvDone(l)){confetti(120); setTimeout(function(){win(l)},700); talk(l<4?'ผ่านด่านที่ '+l+' แล้ว เยี่ยมมาก! ไปด่านที่ '+(l+1)+' กันต่อ':'ผ่านครบทั้ง 4 ด่านแล้ว! ไปรับใบประกาศได้เลย','cheer'); var nb=$('[data-next-cta]'); if(nb){nb.classList.add('lime'); nb.focus({preventScroll:true})}}
+ if(lvDone(l)){confetti(120); setTimeout(function(){win(l)},700); talk(done()>=4?'ผ่านครบทั้ง 4 ด่านแล้ว! ไปรับใบประกาศได้เลย':'ผ่านด่านที่ '+l+' แล้ว เยี่ยมมาก! ต่อด้วยด่านที่ '+next()+' กันเลย','cheer'); var nb=$('[data-next-cta]'); if(nb){nb.classList.add('lime'); nb.focus({preventScroll:true})}}
  else talk(['ถูกต้อง! ไปต่อกันเลย','เก่งมาก ได้ XP เพิ่มแล้ว','ใช่เลย! เหลืออีกนิดเดียว'][Math.floor(Math.random()*3)],'happy');
  render()}
 function win(l){if($('.win'))return; var w=document.createElement('div'); w.className='win'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label','ผ่านด่านที่ '+l);
- var mm=$('.side .mascot')||$('.mascot'); var nx=l<4?'<a class="btn lime" href="../'+URLS[l+1]+'/">ไปด่านที่ '+(l+1)+'</a>':'<a class="btn lime" href="'+base+'certificate/">รับใบประกาศ</a>';
- w.innerHTML='<div class="card"><div class="mm"></div><p class="num" style="font-weight:700">+'+lvMax(l)+' XP</p><h2>ผ่านด่านที่ '+l+' แล้ว!</h2><p>'+(l<4?'เหลืออีก '+(4-done())+' ด่าน ก็ได้ใบประกาศ SEO 101 Master':'ครบทั้ง 4 ด่าน 360 XP ไปใส่ชื่อบนใบประกาศกันเลย')+'</p><div class="row">'+nx+'<button type="button" class="btn" data-x>อ่านบทความด่านนี้</button></div></div>';
+ var mm=$('.side .mascot')||$('.mascot'); var nn=next(); var nx=nn?'<a class="btn lime" href="'+base+'seo-101/'+URLS[nn]+'/">'+(lvXp(nn)?'เล่นต่อด่านที่ ':'ไปด่านที่ ')+nn+'</a>':'<a class="btn lime" href="'+base+'certificate/">รับใบประกาศ</a>';
+ w.innerHTML='<div class="card"><div class="mm"></div><p class="num" style="font-weight:700">+'+lvMax(l)+' XP</p><h2>ผ่านด่านที่ '+l+' แล้ว!</h2><p>'+(nn?'ผ่านแล้ว '+done()+' จาก 4 ด่าน เหลืออีก '+(4-done())+' ด่าน ก็ได้ใบประกาศ SEO 101 Master':'ครบทั้ง 4 ด่าน 360 XP ไปใส่ชื่อบนใบประกาศกันเลย')+'</p><div class="row">'+nx+'<button type="button" class="btn" data-x>อ่านบทความด่านนี้</button></div></div>';
  if(mm){var k=mm.cloneNode(true); k.removeAttribute('data-live'); k.setAttribute('class','mascot cheer'); $('.mm',w).appendChild(k)}
  document.body.appendChild(w); var f=$('a,button',w); if(f)f.focus();
  function shut(){if(w.parentNode)w.parentNode.removeChild(w)}
  $('[data-x]',w).addEventListener('click',function(){shut(); var r=$('#read'); if(r)r.scrollIntoView({behavior:still?'auto':'smooth'})}); w.addEventListener('click',function(e){if(e.target===w)shut()}); document.addEventListener('keydown',function k(e){if(e.key==='Escape'){shut();document.removeEventListener('keydown',k)}})}
-function wrong(){S.hearts=Math.max(0,S.hearts-1); if(!S.hearts){S.hearts=3; toast('หัวใจหมดแล้ว '+'ครอว์ลี่เติมให้ใหม่ 3 ดวง ลองอีกครั้งได้เลย')} save(); render(); talk('ยังไม่ใช่ ไม่เป็นไร ลองอ่านคำใบ้แล้วตอบใหม่นะ','sad')}
+function wrong(){S.hearts=Math.max(0,S.hearts-1); save(); render(); if(!S.hearts){out()} else talk('ยังไม่ใช่ ไม่เป็นไร ลองอ่านคำใบ้แล้วตอบใหม่นะ','sad')}
+function out(){if($('.win'))return; talk('หัวใจหมดแล้ว อ่านสรุปของด่านนี้ก่อน แล้วค่อยลองใหม่นะ','sad',true); var w=document.createElement('div'); w.className='win'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label','หัวใจหมดแล้ว');
+ w.innerHTML='<div class="card"><p class="num" style="font:700 40px/1 var(--num)">0 ♥</p><h2>หัวใจหมดแล้ว</h2><p>ไม่เป็นไร อ่านสรุปของด่านนี้สั้น ๆ ก่อน แล้วครอว์ลี่จะเติมหัวใจให้ครบ 3 ดวง</p><div class="row"><button type="button" class="btn lime" data-r>อ่านสรุป แล้วเติมหัวใจ</button></div></div>';
+ document.body.appendChild(w); var b=$('[data-r]',w); b.focus(); b.addEventListener('click',function(){S.hearts=3; save(); render(); if(w.parentNode)w.parentNode.removeChild(w); var r=$('.tldr')||$('#read'); if(r)r.scrollIntoView({behavior:still?'auto':'smooth',block:'center'}); toast('เติมหัวใจครบ 3 ดวงแล้ว')})}
+function noHearts(){return S.hearts<=0}
 // clicks
 document.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('.flip,.opt,.kw button,.tog button,.term,.tabs button,.chk button,[data-copy-out]');
@@ -76,18 +80,18 @@ document.addEventListener('click',function(e){
 function copy(s,btn){var ok=function(){var l=btn.textContent; btn.textContent='คัดลอกแล้ว'; setTimeout(function(){btn.textContent=l},1600)};
  if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,function(){fallback()}); else fallback();
  function fallback(){var ta=document.createElement('textarea'); ta.value=s; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');ok()}catch(e){} ta.remove()}}
-function answer(o){var q=o.closest('.quiz'); if(!q||o.disabled)return; var id=q.getAttribute('data-task'),fb=$('.fb',q),ok=o.hasAttribute('data-ok'),slot=q.getAttribute('data-slot');
+function answer(o){var q=o.closest('.quiz'); if(!q||o.disabled)return; if(noHearts()){out();return} var id=q.getAttribute('data-task'),fb=$('.fb',q),ok=o.hasAttribute('data-ok'),slot=q.getAttribute('data-slot');
  if(slot)set('[data-serp="'+slot+'"]',o.getAttribute('data-val'));
  if(ok){$$('.opt',q).forEach(function(x){x.disabled=true}); o.classList.add('right'); fb.className='fb show ok'; fb.textContent=fb.getAttribute('data-yes'); award(id,o); if(slot)health()}
  else{o.classList.add('wrong'); o.disabled=true; fb.className='fb show no'; fb.textContent=fb.getAttribute('data-no'); wrong(); if(slot)health(o)}}
 function health(){var qs=$$('[data-slot]'); if(!qs.length)return; var n=qs.filter(function(q){return S.tasks[q.getAttribute('data-task')]}).length,h=20+n*20;
  $$('.ring').forEach(function(r){$('.fg',r).setAttribute('stroke-dashoffset',100-h); r.classList.toggle('good',h>=100)}); set('[data-health]',h+'%')}
 function kw(t){var b=t.closest('[data-task]'); $$('.kw button',b).forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')}); t.classList.add('seen');
- ['v','c','i'].forEach(function(k){var v=+t.getAttribute('data-'+k); $('[data-mf="'+k+'"]',b).style.setProperty('--w',v+'%'); $('[data-m="'+k+'"]',b).textContent=v>66?'สูง':v>33?'กลาง':'ต่ำ'});
+ ['v','c','i'].forEach(function(k){var v=+t.getAttribute('data-'+k); $('[data-mf="'+k+'"]',b).style.setProperty('--fw',v+'%'); $('[data-m="'+k+'"]',b).textContent=v>66?'สูง':v>33?'กลาง':'ต่ำ'});
  $('[data-say-out]',b).textContent=t.getAttribute('data-note');
  var left=$$('.kw button',b).filter(function(x){return !x.classList.contains('seen')}).length; if(!left)award(b.getAttribute('data-task'),t); else talk('ลองอีก '+left+' คำ แล้วเทียบกัน','think')}
-function juice(b,el){if(!b)return; var w=$$('.lrow',b).reduce(function(a,r){return a+($('[data-t="do"]',r).getAttribute('aria-pressed')==='true'?+r.getAttribute('data-w'):0)},0);
- $('[data-juice]',b).style.setProperty('--w',w+'%'); set('[data-juice-n]',w+'%'); if(w>=100&&el)award(b.getAttribute('data-task'),el)}
+function juice(b,el){if(!b)return; var w=$$('.lrow',b).reduce(function(a,r){var d=$('[data-t="do"]',r); return a+(d&&d.getAttribute('aria-pressed')==='true'?+r.getAttribute('data-w'):0)},0);
+ $('[data-juice]',b).style.setProperty('--fw',w+'%'); set('[data-juice-n]',w+'%'); if(w>=100&&el)award(b.getAttribute('data-task'),el)}
 // tooltips
 var tip=null; function hideTip(){if(tip){tip.remove();tip=null}}
 function showTip(t){var same=tip&&tip._f===t; hideTip(); if(same)return; tip=document.createElement('span'); tip.className='tip'; tip.setAttribute('role','tooltip'); tip.textContent=t.getAttribute('data-tip'); tip._f=t; document.body.appendChild(tip); var r=t.getBoundingClientRect(),w=tip.offsetWidth; tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+scrollX))+'px'; tip.style.top=(r.bottom+scrollY+8)+'px'}
@@ -112,7 +116,7 @@ function serp(){if(!st)return; var tn=lenUI(st,60,30),dn=lenUI(sd,160,50),k=(sk.
  set('[data-sp="t"]',t||'ชื่อหน้าของคุณจะแสดงตรงนี้'); set('[data-sp="d"]',d||'คำอธิบายหน้าจะแสดงตรงนี้ ถ้าไม่เขียน Google จะดึงข้อความในหน้ามาแสดงเอง'); set('[data-sp="u"]',u.replace(/^https?:\/\//,''));
  var tips=[];
  tips.push([tn>=30&&tn<=60,tn?(tn>60?'ชื่อหน้ายาว '+tn+' ตัวอักษร อาจถูกตัดท้าย ลองให้เหลือไม่เกิน 60':(tn<30?'ชื่อหน้าสั้นไป ใส่จุดเด่นหรือชื่อแบรนด์เพิ่มได้':'ความยาวชื่อหน้าพอดี')):'ยังไม่ได้ใส่ชื่อหน้า']);
- tips.push([dn>=50&&dn<=160,dn?(dn>160?'คำอธิบายยาว '+dn+' ตัวอักษร อาจถูกตัด':(dn<50?'คำอธิบายสั้นไป บอกประโยชน์และชวนให้กดเพิ่มได้':'ความยาวคำอธิบายพอดี')):'ยังไม่ได้ใส่คำอธิบาย']);
+ tips.push([dn>=110&&dn<=160,dn?(dn>160?'คำอธิบายยาว '+dn+' ตัวอักษร อาจถูกตัด':(dn<50?'คำอธิบายสั้นไป บอกประโยชน์และชวนให้กดเพิ่มได้':(dn<110?'ใช้ได้ แต่ยังเพิ่มได้อีก ลองเขียนให้ได้ราว 120–155 ตัวอักษร':'ความยาวคำอธิบายพอดี'))):'ยังไม่ได้ใส่คำอธิบาย']);
  if(k){var p=t.toLowerCase().indexOf(k); tips.push([p>-1&&p<=20,p<0?'ชื่อหน้ายังไม่มีคีย์เวิร์ด "'+k+'"':(p>20?'คีย์เวิร์ดอยู่ท้ายชื่อหน้า ลองย้ายมาไว้ช่วงต้น':'คีย์เวิร์ดอยู่ช่วงต้นของชื่อหน้า ดีมาก')]); tips.push([d.toLowerCase().indexOf(k)>-1,d.toLowerCase().indexOf(k)>-1?'คำอธิบายมีคีย์เวิร์ด Google มักทำตัวหนาให้':'ลองใส่คีย์เวิร์ดในคำอธิบายด้วย'])}
  var ul=$('[data-sp-tips]'); ul.innerHTML=''; tips.forEach(function(x){var li=document.createElement('li'); if(!x[0])li.className='no'; li.textContent=x[1]; ul.appendChild(li)})}
 [st,sd,su,sk].forEach(function(i){if(i)i.addEventListener('input',serp)}); serp();
@@ -127,7 +131,7 @@ var fq=$('#t-faq'); function faq(){if(!fq)return; var rows=fq.value.split(/\n\s*
  set('#faq-out','<script type="application/ld+json">\n'+JSON.stringify(o,null,2)+'\n<\/script>'); set('[data-faq-n]',rows.length)}
 if(fq){fq.addEventListener('input',faq);faq()}
 // intent sorter
-var ki=$('#t-intent'); var RULES=[['ซื้อ',/(ซื้อ|ราคา|โปร|ส่วนลด|ส่งฟรี|สั่ง|จอง|ใกล้ฉัน|ใกล้ๆ|เปิดกี่โมง|buy|price|order|book|near me)/i],['เปรียบเทียบ',/(ดีไหม|ไหนดี|ยี่ห้อไหน|อันไหนดี|ต่างกัน|เทียบ|รีวิว|ที่สุด|แนะนำ|vs|best|review|top)/i],['หาข้อมูล',/(คืออะไร|วิธี|ทำไม|อย่างไร|ยังไง|เท่าไร|กี่|what|how|why|guide)/i]];
+var ki=$('#t-intent'); var RULES=[['ซื้อ',/(ซื้อ|ราคา|โปร|ส่วนลด|ส่งฟรี|สั่ง|จอง|ใกล้ฉัน|ใกล้ๆ|เปิดกี่โมง|buy|price|order|book|near me)/i],['เปรียบเทียบ',/(ดีไหม|ไหนดี|ยี่ห้อไหน|อันไหนดี|เทียบ|รีวิว|ที่สุด|แนะนำ|vs|best|review|top)/i],['หาข้อมูล',/(คืออะไร|วิธี|ทำไม|อย่างไร|ยังไง|ต่างกัน|เท่าไร|กี่|what|how|why|guide)/i]];
 function intent(){if(!ki)return; var out={'ซื้อ':[],'เปรียบเทียบ':[],'หาข้อมูล':[],'ยังไม่แน่ใจ':[]}; ki.value.split('\n').map(function(s){return s.trim()}).filter(Boolean).forEach(function(k){for(var i=0;i<RULES.length;i++)if(RULES[i][1].test(k)){out[RULES[i][0]].push(k);return} out['ยังไม่แน่ใจ'].push(k)});
  var box=$('#intent-out'); box.innerHTML=''; Object.keys(out).forEach(function(g){if(g==='ยังไม่แน่ใจ'&&!out[g].length)return; var d=document.createElement('div'); d.className='box'; d.style.boxShadow='var(--sh2)'; var h=document.createElement('h3'); h.style.fontSize='17px'; h.textContent=g+' ('+out[g].length+')'; d.appendChild(h); var p=document.createElement('p'); p.className='small muted'; p.textContent={'ซื้อ':'ตอบด้วยหน้าสินค้า หน้าบริการ หรือหน้าจอง','เปรียบเทียบ':'ตอบด้วยหน้ารีวิวหรือหน้าเปรียบเทียบ','หาข้อมูล':'ตอบด้วยบทความหรือคู่มือ','ยังไม่แน่ใจ':'ลองค้นใน Google แล้วดูว่าหน้าที่ติดอันดับเป็นแบบไหน'}[g]; d.appendChild(p); var ul=document.createElement('ul'); ul.style.margin='8px 0 0'; ul.style.paddingLeft='20px'; out[g].forEach(function(k){var li=document.createElement('li'); li.textContent=k; ul.appendChild(li)}); d.appendChild(ul); box.appendChild(d)})}
 if(ki){ki.addEventListener('input',intent);intent()}
@@ -152,8 +156,8 @@ var dl=$('[data-cert-dl]'); if(dl)dl.addEventListener('click',function(){var c=d
  var a=document.createElement('a'); a.href=u; a.download='seo101-master.png'; document.body.appendChild(a); a.click(); a.remove(); if(msg)msg.textContent='สร้างใบประกาศแล้ว ถ้าไฟล์ไม่ดาวน์โหลดเอง กดค้างที่รูปด้านล่างเพื่อบันทึก'});
 var cp=$('[data-cert-copy]'); if(cp)cp.addEventListener('click',function(){copy((S.name||'ฉัน')+' เรียนจบ SEO 101: ผจญภัยโลกการค้นหา ครบ 4 ด่านแล้ว เรียนฟรีที่ '+location.origin+location.pathname.replace(/certificate\/.*$/,''),cp)});
 if(document.fonts&&document.fonts.load){document.fonts.load('700 20px Anuphan');document.fonts.load('700 20px "Space Grotesk"')}
-restore(); health(); render(); $$('.tabs').forEach(function(g){filter(g.getAttribute('data-for'))}); $$('[data-q-for]').forEach(function(i){filter(i.getAttribute('data-q-for'))});
-var lv=document.body.getAttribute('data-level'); if(lv){lv=+lv; if(lvDone(lv))talk('ด่านนี้ผ่านแล้ว เล่นทวนได้ หรือไปด่านถัดไปเลยก็ได้','happy'); else if(lvXp(lv))talk('กลับมาแล้ว! เก็บ XP ที่เหลือในด่านนี้กันต่อ','happy')}
+restore(); $$('[data-task] .lrow').forEach(function(r){juice(r.closest('[data-task]'))}); health(); render(); $$('.tabs').forEach(function(g){filter(g.getAttribute('data-for'))}); $$('[data-q-for]').forEach(function(i){filter(i.getAttribute('data-q-for'))});
+var lv=document.body.getAttribute('data-level'); if(lv){lv=+lv; if(lvDone(lv))talk(next()?'ด่านนี้ผ่านแล้ว เล่นทวนได้ หรือไปด่านที่ '+next()+' ต่อเลยก็ได้':'ผ่านครบทุกด่านแล้ว อย่าลืมรับใบประกาศนะ','happy',true); else if(lvXp(lv))talk('กลับมาแล้ว! เก็บ XP ที่เหลือในด่านนี้กันต่อ','happy',true)}
 else if(say&&xp()){talk(done()>=4?'ผ่านครบแล้ว! อย่าลืมรับใบประกาศนะ':'กลับมาแล้ว! ตอนนี้มี '+xp()+' XP ไปเล่นด่านที่ '+next()+' กันต่อ','happy')}
 set('[data-y]',new Date().getFullYear());
 })();
