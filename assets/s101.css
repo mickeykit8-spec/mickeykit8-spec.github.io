@@ -518,3 +518,11 @@ body.lvdone .side .box.live{display:none}
 
 /* round 6 fixes */
 @media (max-width:1059px){body[data-level] .side .prog-steps{display:none}body[data-level] .side .xpbar,body[data-level] .side .trk{display:none}}
+
+/* round 7 fixes */
+.gcard .sum{padding:14px 16px;display:block}
+.gcard .t{display:block;margin:6px 0 2px}
+body:not([data-level]) .pill.ht{display:none}
+.side .box.live{display:none}
+@media (max-width:1059px){body[data-level] .side{order:2}}
+@media (max-width:899px){.certw>.cslot{order:2}}
