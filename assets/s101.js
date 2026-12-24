@@ -30,7 +30,7 @@ function render(){
   set('[data-lvxp="'+l+'"]',lvXp(l)+' / '+lvMax(l));
  }
  $$('[data-continue]').forEach(function(a){a.setAttribute('href',n?base+'seo-101/'+URLS[n]+'/':base+'certificate/')});
- $$('[data-continue-label]').forEach(function(a){a.textContent=n?(x?'เล่นต่อด่านที่ '+n:'เริ่มภารกิจ'):'รับใบประกาศ'});
+ $$('[data-continue-label]').forEach(function(a){a.textContent=n?(lvXp(n)?'เล่นต่อด่านที่ '+n:(x?'เริ่มด่านที่ '+n:'เริ่มภารกิจ')):'รับใบประกาศ'});
  $$('[data-task]').forEach(function(t){t.classList.toggle('won',!!S.tasks[t.getAttribute('data-task')])});
  $$('.prog-steps li[data-t]').forEach(function(li){li.classList.toggle('ok',!!S.tasks[li.getAttribute('data-t')])});
  var cert=$('.cert'); if(cert){cert.classList.toggle('open',d>=4); var nm=$('#cname'); var ok=d>=4&&nm&&nm.value.trim(); $$('[data-cert-dl],[data-cert-copy]').forEach(function(b){b.disabled=!ok})}
