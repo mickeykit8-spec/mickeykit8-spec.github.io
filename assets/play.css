@@ -314,3 +314,4 @@ a.lc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .consent div{display:flex;gap:8px}
 @media (min-width:980px){.consent{bottom:16px}}
 .tie .btn{color:var(--ink)}
+.sheet h2[tabindex="-1"]:focus{outline:none}
