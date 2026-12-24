@@ -589,3 +589,4 @@ body:not([data-level]) .pill.ht{display:none}
 .cap-list li{padding:10px 12px;border:2px solid var(--ink);border-radius:12px;font-weight:600}
 .cap-list li.no{background:var(--coral2)}.cap-list li.ok{background:var(--lime2)}
 .lsave{margin-top:16px;display:grid;gap:8px}
+.rv-side .mascot{display:block;margin:0 auto}
