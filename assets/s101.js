@@ -9,7 +9,9 @@ var REPLAY=false;
 var S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.tasks=S.tasks||{}; S.hearts=S.hearts==null?3:S.hearts; S.streak=S.streak||0; S.chk=S.chk||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-(function(){var d=new Date(),k=function(x){return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()},t=k(d),y=k(new Date(d-864e5));if(S.last!==t){S.streak=S.last===y?S.streak+1:1;S.last=t;save()}})();
+var DK=function(x){return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
+(function(){var d=new Date(),t=DK(d),y=DK(new Date(d-864e5)); if(S.last&&S.last!==t&&S.last!==y)S.streak=0})();
+function bump(){var d=new Date(),t=DK(d),y=DK(new Date(d-864e5)); if(S.last!==t){S.streak=S.last===y?S.streak+1:1; S.last=t}}
 function xp(){var n=0;for(var l in TASKS)for(var id in TASKS[l])if(S.tasks[id])n+=TASKS[l][id];return n}
 function lvDone(l){for(var id in TASKS[l])if(!S.tasks[id])return false;return true}
 function lvXp(l){var n=0;for(var id in TASKS[l])if(S.tasks[id])n+=TASKS[l][id];return n}
@@ -41,6 +43,7 @@ function render(){
  $$('.kw').forEach(function(k){var b=k.closest('[data-task]'); if(b&&S.tasks[b.getAttribute('data-task')]){var o=$('[data-say-out]',b); if(o&&o.textContent==='แตะคำไหนก็ได้เพื่อเริ่ม')o.textContent='ดูครบทุกคำแล้ว แตะคำไหนก็ได้เพื่อเทียบอีกครั้ง'}});
  $$('[data-cert-dl]').forEach(function(x){if(x.dataset.made)x.lastChild.textContent=' ดาวน์โหลดอีกครั้ง'});
  $$('.kw').forEach(function(k){var b=k.closest('[data-task]'); if(!b||!S.tasks[b.getAttribute('data-task')]||$('.kw button[aria-pressed="true"]',b))return; var t=$$('.kw button',b).pop(); if(!t)return; t.setAttribute('aria-pressed','true'); ['v','c','i'].forEach(function(q){var v=+t.getAttribute('data-'+q),f=$('[data-mf="'+q+'"]',b),m=$('[data-m="'+q+'"]',b); if(f)f.style.setProperty('--fw',v+'%'); if(m)m.textContent=v>66?'สูง':v>33?'กลาง':'ต่ำ'})});
+ $$('.task .th .x').forEach(function(x){var t=x.closest('.task'); if(!x.dataset.orig)x.dataset.orig=x.textContent; x.textContent=t.classList.contains('won')?'ได้ XP แล้ว ✓':(document.body.classList.contains('replaying')?'รอบทวน':x.dataset.orig)});
  $$('[data-name-out]').forEach(function(e){if(S.name)e.textContent=S.name});
  if(!REPLAY)$$('[data-done-text]').forEach(function(p){var l=+p.getAttribute('data-done-lv'); if(lvDone(l)&&!p.dataset.orig){p.dataset.orig=p.textContent; p.textContent=p.getAttribute('data-done-text')}});
  if(document.body.getAttribute('data-page')==='certificate')$$('[data-continue]').forEach(function(a){a.hidden=d>=4});
@@ -58,7 +61,7 @@ function confetti(n){if(still||!cx)return; cv.width=innerWidth; cv.height=innerH
 function tick(){cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(function(p){return p.l-->0}); parts.forEach(function(p){p.vy+=.3;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.strokeStyle='#1E1E1E';cx.lineWidth=1.5;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);cx.strokeRect(-p.s/2,-p.s/3,p.s,p.s*.66);cx.restore()}); raf=parts.length?requestAnimationFrame(tick):0; if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
 function lvOf(id){for(var l in TASKS)if(id in TASKS[l])return +l;return 0}
 function award(id,el){
- if(S.tasks[id]){if(REPLAY){var tk=$('[data-task="'+id+'"]'); if(tk)tk.classList.add('won'); talk('ถูกต้อง! (XP ข้อนี้ได้ไปแล้ว)','happy'); render(); var all=$$('[data-task]').filter(function(x){return !!TASKS[lvOf(x.getAttribute('data-task'))]}); if(all.length&&all.every(function(x){return x.classList.contains('won')})){REPLAY=false; document.body.classList.remove('replaying'); confetti(90); render(); talk('ทวนครบทั้งด่านอีกรอบแล้ว เก่งมาก!','happy')}}return} var l=lvOf(id),n=TASKS[l][id]; S.tasks[id]=1; save(); floatXp(n,el); confetti(26);
+ if(S.tasks[id]){if(REPLAY){var tk=$('[data-task="'+id+'"]'); if(tk)tk.classList.add('won'); talk('ถูกต้อง! (XP ข้อนี้ได้ไปแล้ว)','happy'); render(); var all=$$('[data-task]').filter(function(x){return !!TASKS[lvOf(x.getAttribute('data-task'))]}); if(all.length&&all.every(function(x){return x.classList.contains('won')})){REPLAY=false; document.body.classList.remove('replaying'); confetti(90); render(); talk('ทวนครบทั้งด่านอีกรอบแล้ว เก่งมาก!','happy')}}return} var l=lvOf(id),n=TASKS[l][id]; S.tasks[id]=1; bump(); save(); floatXp(n,el); confetti(26);
  if(lvDone(l)){confetti(120); setTimeout(function(){win(l)},700); talk(done()>=4?'ผ่านครบทั้ง 4 ด่านแล้ว! ไปรับใบประกาศได้เลย':'ผ่านด่านที่ '+l+' แล้ว เยี่ยมมาก! ต่อด้วยด่านที่ '+next()+' กันเลย','cheer'); var nb=$('[data-next-cta]'); if(nb){nb.classList.add('lime'); nb.focus({preventScroll:true})}}
  else talk(['ถูกต้อง! ไปต่อกันเลย','เก่งมาก ได้ XP เพิ่มแล้ว','ใช่เลย! เหลืออีกนิดเดียว'][Math.floor(Math.random()*3)],'happy');
  render()}
@@ -66,13 +69,14 @@ function win(l){if($('.win'))return; var w=document.createElement('div'); w.clas
  var mm=$('.side .mascot')||$('.mascot'); var nn=next(); var nx=nn?'<a class="btn lime" href="'+base+'seo-101/'+URLS[nn]+'/">'+(lvXp(nn)?'เล่นต่อด่านที่ ':'ไปด่านที่ ')+nn+'</a>':'<a class="btn lime" href="'+base+'certificate/">รับใบประกาศ</a>';
  w.innerHTML='<div class="card"><div class="mm"></div><p class="num" style="font-weight:700">+'+lvMax(l)+' XP</p><h2>ผ่านด่านที่ '+l+' แล้ว!</h2><p>'+(nn?'ผ่านแล้ว '+done()+' จาก 4 ด่าน เหลืออีก '+(4-done())+' ด่าน ก็ได้ใบประกาศ SEO 101 Master':'ครบทั้ง 4 ด่าน 360 XP ไปใส่ชื่อบนใบประกาศกันเลย')+'</p><div class="row">'+nx+'<button type="button" class="btn" data-x>อ่านบทความด่านนี้</button></div></div>';
  if(mm){var k=mm.cloneNode(true); k.removeAttribute('data-live'); k.setAttribute('class','mascot cheer'); $('.mm',w).appendChild(k)}
- document.body.appendChild(w); var f=$('a,button',w); if(f)f.focus();
- function shut(){if(w.parentNode)w.parentNode.removeChild(w)}
+ document.body.appendChild(w); inert(true); var f=$('a,button',w); if(f)f.focus();
+ function shut(){if(w.parentNode)w.parentNode.removeChild(w); inert(false); var r=$('[data-next-cta]'); if(r)r.focus({preventScroll:true})}
  $('[data-x]',w).addEventListener('click',function(){shut(); var r=$('#read'); if(r)r.scrollIntoView({behavior:still?'auto':'smooth'})}); w.addEventListener('click',function(e){if(e.target===w)shut()}); document.addEventListener('keydown',function k(e){if(e.key==='Escape'){shut();document.removeEventListener('keydown',k)}})}
-function wrong(){S.hearts=Math.max(0,S.hearts-1); save(); render(); if(!S.hearts){out()} else talk('ยังไม่ใช่ ไม่เป็นไร ลองอ่านคำใบ้แล้วตอบใหม่นะ','sad')}
+function inert(on){$$('header,main,.bn,footer').forEach(function(e){if(on)e.setAttribute('inert','');else e.removeAttribute('inert')})}
+function wrong(){if(REPLAY){talk('ยังไม่ใช่ รอบทวนไม่เสียหัวใจ ลองใหม่ได้เลย','think');return} S.hearts=Math.max(0,S.hearts-1); save(); render(); if(!S.hearts){out()} else talk('ยังไม่ใช่ ไม่เป็นไร ลองอ่านคำใบ้แล้วตอบใหม่นะ','sad')}
 function out(){if($('.win'))return; talk('หัวใจหมดแล้ว อ่านสรุปของด่านนี้ก่อน แล้วค่อยลองใหม่นะ','sad',true); var w=document.createElement('div'); w.className='win'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label','หัวใจหมดแล้ว');
  w.innerHTML='<div class="card"><p class="num" style="font:700 40px/1 var(--num)">0 ♥</p><h2>หัวใจหมดแล้ว</h2><p>ไม่เป็นไร อ่านสรุปของด่านนี้สั้น ๆ ก่อน แล้วครอว์ลี่จะเติมหัวใจให้ครบ 3 ดวง</p><div class="row"><button type="button" class="btn lime" data-r>อ่านสรุป แล้วเติมหัวใจ</button></div></div>';
- document.body.appendChild(w); var b=$('[data-r]',w); b.focus(); b.addEventListener('click',function(){S.hearts=3; save(); render(); talk('เติมหัวใจครบ 3 ดวงแล้ว อ่านสรุปแล้วลองใหม่ได้เลย','happy',true); if(w.parentNode)w.parentNode.removeChild(w); var r=$('.tldr')||$('#read'); if(r)r.scrollIntoView({behavior:still?'auto':'smooth',block:'center'}); toast('เติมหัวใจครบ 3 ดวงแล้ว')})}
+ document.body.appendChild(w); inert(true); var b=$('[data-r]',w); b.focus(); b.addEventListener('click',function(){S.hearts=3; save(); render(); talk('เติมหัวใจครบ 3 ดวงแล้ว อ่านสรุปแล้วลองใหม่ได้เลย','happy',true); if(w.parentNode)w.parentNode.removeChild(w); inert(false); var r=$('.tldr')||$('#read'); if(r)r.scrollIntoView({behavior:still?'auto':'smooth',block:'center'}); toast('เติมหัวใจครบ 3 ดวงแล้ว')})}
 function noHearts(){return S.hearts<=0}
 // clicks
 document.addEventListener('click',function(e){
@@ -93,7 +97,8 @@ function copy(s,btn){var ok=function(){var l=btn.textContent; btn.textContent='�
 function answer(o){var q=o.closest('.quiz'); if(!q||o.disabled)return; if(noHearts()){out();return} var id=q.getAttribute('data-task'),fb=$('.fb',q),ok=o.hasAttribute('data-ok'),slot=q.getAttribute('data-slot');
  if(slot)set('[data-serp="'+slot+'"]',o.getAttribute('data-val'));
  if(ok){$$('.opt',q).forEach(function(x){x.disabled=true}); o.classList.add('right'); fb.className='fb show ok'; fb.textContent=fb.getAttribute('data-yes'); award(id,o); if(slot)health()}
- else{o.classList.add('wrong'); o.disabled=true; fb.className='fb show no'; fb.textContent=fb.getAttribute('data-no'); wrong(); if(slot)health(o)}}
+ else{o.classList.add('wrong'); o.disabled=true; fb.className='fb show no'; fb.textContent=fb.getAttribute('data-no'); wrong(); if(slot)health(o)}
+ if(!$('.win')){fb.setAttribute('tabindex','-1'); try{fb.focus({preventScroll:true})}catch(e){fb.focus()}}}
 function health(){var qs=$$('[data-slot]'); if(!qs.length)return; var n=qs.filter(function(q){return !!$('.opt.right',q)}).length,h=20+n*20;
  $$('.ring').forEach(function(r){$('.fg',r).setAttribute('stroke-dashoffset',100-h); r.classList.toggle('good',h>=100)}); set('[data-health]',h+'%')}
 function kw(t){var b=t.closest('[data-task]'); $$('.kw button',b).forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')}); t.classList.add('seen');
