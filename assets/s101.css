@@ -441,3 +441,5 @@ section{padding:56px 0}
 .consent button{min-height:38px;padding:4px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:14px;cursor:pointer}
 .consent button:last-child{background:var(--lime)}
 @media (min-width:1060px){.consent{left:auto;right:20px;margin:0}}
+.mock>div{min-width:0}
+.cols>*{min-width:0}.serp{min-width:0}
