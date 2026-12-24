@@ -37,6 +37,8 @@ function render(){
  var cert=$('.cert'); if(cert){cert.classList.toggle('open',d>=4); var nm=$('#cname'); var ok=d>=4&&nm&&nm.value.trim(); $$('[data-cert-dl],[data-cert-copy]').forEach(function(b){b.disabled=!ok})}
  var bl=+document.body.getAttribute('data-level'); if(bl)$$('[data-replay]').forEach(function(b){b.hidden=!lvXp(bl)});
  $$('[data-next-cta]').forEach(function(a){if(d>=4){a.setAttribute('href',base+'certificate/'); a.innerHTML='รับใบประกาศ'}});
+ var BL=+document.body.getAttribute('data-level'); if(BL)document.body.classList.toggle('lvdone',!REPLAY&&lvDone(BL));
+ $$('[data-name-out]').forEach(function(e){if(S.name)e.textContent=S.name});
  if(!REPLAY)$$('[data-done-text]').forEach(function(p){var l=+p.getAttribute('data-done-lv'); if(lvDone(l)&&!p.dataset.orig){p.dataset.orig=p.textContent; p.textContent=p.getAttribute('data-done-text')}});
  if(document.body.getAttribute('data-page')==='certificate')$$('[data-continue]').forEach(function(a){a.hidden=d>=4});
  set('[data-cert-state]',d>=4?'ผ่านครบ 4 ด่านแล้ว พิมพ์ชื่อของคุณเพื่อรับใบประกาศ':'ผ่านแล้ว '+d+' จาก 4 ด่าน');
@@ -122,7 +124,7 @@ function serp(){if(!st)return; var tn=lenUI(st,60,30),dn=lenUI(sd,155,50),k=(sk.
  set('[data-sp="t"]',t||'ชื่อหน้าของคุณจะแสดงตรงนี้'); set('[data-sp="d"]',d||'คำอธิบายหน้าจะแสดงตรงนี้ ถ้าไม่เขียน Google จะดึงข้อความในหน้ามาแสดงเอง'); set('[data-sp="u"]',u.replace(/^https?:\/\//,''));
  var tips=[];
  tips.push([tn>=30&&tn<=60,tn?(tn>60?'ชื่อหน้ายาว '+tn+' ตัวอักษร อาจถูกตัดท้าย ลองให้เหลือไม่เกิน 60':(tn<30?'ชื่อหน้าสั้นไป ใส่จุดเด่นหรือชื่อแบรนด์เพิ่มได้':'ความยาวชื่อหน้าพอดี')):'ยังไม่ได้ใส่ชื่อหน้า']);
- tips.push([dn>=110&&dn<=155,dn?(dn>155?'คำอธิบายยาว '+dn+' ตัวอักษร อาจถูกตัด':(dn<50?'คำอธิบายสั้นไป บอกประโยชน์และชวนให้กดเพิ่มได้':(dn<110?'ใช้ได้ แต่ยังเพิ่มได้อีก ลองเขียนให้ได้ราว 120–155 ตัวอักษร':'ความยาวคำอธิบายพอดี'))):'ยังไม่ได้ใส่คำอธิบาย']);
+ tips.push([dn>=110&&dn<=155,dn?(dn>155?'คำอธิบายยาว '+dn+' ตัวอักษร อาจถูกตัด':(dn<50?'คำอธิบายสั้นไป บอกประโยชน์และชวนให้กดเพิ่มได้':(dn<110?'ใช้ได้ แต่ยังเพิ่มได้อีก ลองเขียนให้ได้ราว 110–155 ตัวอักษร':'ความยาวคำอธิบายพอดี'))):'ยังไม่ได้ใส่คำอธิบาย']);
  if(k){var p=t.toLowerCase().indexOf(k); tips.push([p>-1&&p<=20,p<0?'ชื่อหน้ายังไม่มีคีย์เวิร์ด "'+k+'"':(p>20?'คีย์เวิร์ดอยู่ท้ายชื่อหน้า ลองย้ายมาไว้ช่วงต้น':'คีย์เวิร์ดอยู่ช่วงต้นของชื่อหน้า ดีมาก')]); tips.push([d.toLowerCase().indexOf(k)>-1,d.toLowerCase().indexOf(k)>-1?'คำอธิบายมีคีย์เวิร์ด Google มักทำตัวหนาให้':'ลองใส่คีย์เวิร์ดในคำอธิบายด้วย'])}
  var ul=$('[data-sp-tips]'); ul.innerHTML=''; tips.forEach(function(x){var li=document.createElement('li'); if(!x[0])li.className='no'; li.textContent=x[1]; ul.appendChild(li)})}
 [st,sd,su,sk].forEach(function(i){if(i)i.addEventListener('input',serp)}); serp();

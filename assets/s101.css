@@ -506,3 +506,12 @@ h1,h2,h3{text-wrap:balance}
 .replaying .task:not(.won) .th .x::after{content:"รอบทวน";font-size:13.5px}
 .certw{align-items:start}
 .certw.made .cert{display:none}
+
+/* round 5 fixes */
+.libgrid,.libgrid{align-items:start}
+.libgrid .acc[open]{grid-column:auto}
+.libgrid .acc:not([open]){height:auto}
+.certw.made .cert{display:none}
+.cslot{min-width:0}
+body.lvdone .side .box.live{display:none}
+@media (max-width:1059px){.top .line{display:inline-flex;font-size:0;gap:0;min-height:40px;width:40px;padding:0;border-radius:50%}.top .line svg{width:20px;height:20px}}
