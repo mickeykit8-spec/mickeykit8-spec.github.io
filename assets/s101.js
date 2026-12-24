@@ -1,0 +1,147 @@
+// SEO 101 by mickeyseo: progress, mini-games, filters and free tools (no libraries)
+(function(){
+var KEY='mickeyseo-seo101', still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var TASKS={1:{l1cards:20,l1q1:20,l1q2:20},2:{l2sim:20,l2q1:30,l2q2:30},3:{l3s1:25,l3s2:25,l3s3:25,l3s4:25},4:{l4links:30,l4q1:30,l4q2:30,l4q3:30}}, TOTAL=360;
+var NAMES={1:'รู้จัก SEO และ Google',2:'พลังของ Keyword',3:'ปรับหน้าเว็บ On-Page',4:'ลิงก์และความน่าเชื่อถือ'};
+var URLS={1:'seo-kue-arai',2:'keyword-research',3:'on-page-seo',4:'backlink-dofollow-nofollow'};
+var S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.tasks=S.tasks||{}; S.hearts=S.hearts==null?3:S.hearts; S.streak=S.streak||0; S.chk=S.chk||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+(function(){var d=new Date(),k=function(x){return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()},t=k(d),y=k(new Date(d-864e5));if(S.last!==t){S.streak=S.last===y?S.streak+1:1;S.last=t;save()}})();
+function xp(){var n=0;for(var l in TASKS)for(var id in TASKS[l])if(S.tasks[id])n+=TASKS[l][id];return n}
+function lvDone(l){for(var id in TASKS[l])if(!S.tasks[id])return false;return true}
+function lvXp(l){var n=0;for(var id in TASKS[l])if(S.tasks[id])n+=TASKS[l][id];return n}
+function lvMax(l){var n=0;for(var id in TASKS[l])n+=TASKS[l][id];return n}
+function done(){var n=0;for(var l=1;l<=4;l++)if(lvDone(l))n++;return n}
+function next(){for(var l=1;l<=4;l++)if(!lvDone(l))return l;return 0}
+var base=(function(){var s=$('script[src*="assets/s101.js"]');return s?s.getAttribute('src').replace(/assets\/s101\.js.*$/,''):''})();
+function set(sel,v){$$(sel).forEach(function(e){e.textContent=v})}
+function render(){
+ var x=xp(),p=Math.round(x/TOTAL*100),d=done(),n=next();
+ set('[data-xp]',x); set('[data-streak]',S.streak); set('[data-hearts]',S.hearts); set('[data-xp-text]',x+' / '+TOTAL); set('[data-done]',d);
+ $$('[data-xpbar],[data-xp-fill]').forEach(function(e){e.style.setProperty('--p',p+'%')});
+ set('[data-left]',d>=4?'ผ่านครบทั้ง 4 ด่านแล้ว':'เหลืออีก '+(4-d)+' ด่าน · ยังเก็บได้อีก '+(TOTAL-x)+' XP');
+ for(var l=1;l<=4;l++){
+  var q=$('.qn[data-q="'+l+'"]'),c=$('[data-chip="'+l+'"]'),b=$('[data-go="'+l+'"]');
+  if(q)q.classList.toggle('done',lvDone(l));
+  if(c){c.className='st8'+(lvDone(l)?' ok':(l===n?' now':''));c.textContent=lvDone(l)?'ผ่านแล้ว':(l===n?(x?'เล่นต่อ':'เริ่มที่นี่'):'เปิดแล้ว')}
+  if(b)b.firstChild.nodeValue=lvDone(l)?'เล่นอีกครั้ง ':(lvXp(l)?'เล่นต่อ ':'เล่น ');
+  set('[data-lvxp="'+l+'"]',lvXp(l)+' / '+lvMax(l));
+ }
+ $$('[data-continue]').forEach(function(a){a.setAttribute('href',n?base+'seo-101/'+URLS[n]+'/':base+'certificate/')});
+ $$('[data-continue-label]').forEach(function(a){a.textContent=n?(x?'เล่นต่อด่านที่ '+n:'เริ่มภารกิจ'):'รับใบประกาศ'});
+ $$('[data-task]').forEach(function(t){t.classList.toggle('won',!!S.tasks[t.getAttribute('data-task')])});
+ $$('.prog-steps li[data-t]').forEach(function(li){li.classList.toggle('ok',!!S.tasks[li.getAttribute('data-t')])});
+ var cert=$('.cert'); if(cert){cert.classList.toggle('open',d>=4); var nm=$('#cname'); var ok=d>=4&&nm&&nm.value.trim(); $$('[data-cert-dl],[data-cert-copy]').forEach(function(b){b.disabled=!ok})}
+ set('[data-cert-state]',d>=4?'ผ่านครบ 4 ด่านแล้ว พิมพ์ชื่อของคุณเพื่อรับใบประกาศ':'ผ่านแล้ว '+d+' จาก 4 ด่าน');
+}
+var bot=$('.mascot[data-live]'), say=$('[data-say]');
+function talk(t,m){if(say)say.textContent=t; $$('.mascot').forEach(function(b){b.classList.remove('happy','cheer','think','sad'); if(m){void b.getBoundingClientRect(); b.classList.add(m)}})}
+function toast(t){var o=$('.toast'); if(o)o.remove(); var e=document.createElement('div'); e.className='toast'; e.setAttribute('role','status'); e.textContent=t; document.body.appendChild(e); setTimeout(function(){e.remove()},3200)}
+function floatXp(n,el){if(!el)return; var r=el.getBoundingClientRect(),f=document.createElement('span'); f.className='xpf'; f.textContent='+'+n+' XP'; f.style.left=Math.max(8,Math.min(innerWidth-100,r.left+r.width/2-40))+'px'; f.style.top=Math.max(76,r.top-12)+'px'; document.body.appendChild(f); setTimeout(function(){f.remove()},1200)}
+var cv=$('#confetti'),cx=null,parts=[],raf=0; try{cx=cv&&cv.getContext('2d')}catch(e){}
+function confetti(n){if(still||!cx)return; cv.width=innerWidth; cv.height=innerHeight; var cols=['#C8F25A','#FF6F59','#2F55FF','#FFD84D','#FFFFFF'];
+ for(var i=0;i<n;i++)parts.push({x:innerWidth*(.3+Math.random()*.4),y:innerHeight*.4,vx:(Math.random()-.5)*10,vy:-Math.random()*10-4,s:6+Math.random()*7,c:cols[i%5],r:Math.random()*6,vr:(Math.random()-.5)*.3,l:80+Math.random()*50});
+ if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(function(p){return p.l-->0}); parts.forEach(function(p){p.vy+=.3;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.strokeStyle='#1E1E1E';cx.lineWidth=1.5;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);cx.strokeRect(-p.s/2,-p.s/3,p.s,p.s*.66);cx.restore()}); raf=parts.length?requestAnimationFrame(tick):0; if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+function lvOf(id){for(var l in TASKS)if(id in TASKS[l])return +l;return 0}
+function award(id,el){
+ if(S.tasks[id])return; var l=lvOf(id),n=TASKS[l][id]; S.tasks[id]=1; save(); floatXp(n,el); confetti(26);
+ if(lvDone(l)){confetti(120); talk(l<4?'ผ่านด่านที่ '+l+' แล้ว เยี่ยมมาก! ไปด่านที่ '+(l+1)+' กันต่อ':'ผ่านครบทั้ง 4 ด่านแล้ว! ไปรับใบประกาศได้เลย','cheer'); var nb=$('[data-next-cta]'); if(nb){nb.classList.add('lime'); nb.focus({preventScroll:true})}}
+ else talk(['ถูกต้อง! ไปต่อกันเลย','เก่งมาก ได้ XP เพิ่มแล้ว','ใช่เลย! เหลืออีกนิดเดียว'][Math.floor(Math.random()*3)],'happy');
+ render()}
+function wrong(){S.hearts=Math.max(0,S.hearts-1); if(!S.hearts){S.hearts=3; toast('หัวใจหมดแล้ว '+'ครอว์ลี่เติมให้ใหม่ 3 ดวง ลองอีกครั้งได้เลย')} save(); render(); talk('ยังไม่ใช่ ไม่เป็นไร ลองอ่านคำใบ้แล้วตอบใหม่นะ','sad')}
+// clicks
+document.addEventListener('click',function(e){
+ var t=e.target.closest&&e.target.closest('.flip,.opt,.kw button,.tog button,.term,.tabs button,.chk button,[data-copy-out]');
+ if(!t){hideTip();return}
+ if(t.matches('.term')){showTip(t);return}
+ if(t.matches('.flip')){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true'); t.dataset.seen=1; var b=t.closest('[data-task]'); var left=$$('.flip',b).filter(function(f){return !f.dataset.seen}).length; if(!left)award(b.getAttribute('data-task'),t); else talk('พลิกอีก '+left+' ใบ แล้วรับ XP','think'); return}
+ if(t.matches('.opt')){answer(t);return}
+ if(t.matches('.kw button')){kw(t);return}
+ if(t.matches('.tog button')){var row=t.closest('.lrow'); $$('button',row).forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')}); juice(t.closest('[data-task]'),t); return}
+ if(t.matches('.tabs button')){var g=t.closest('.tabs'); $$('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')}); filter(g.getAttribute('data-for')); return}
+ if(t.matches('.chk button')){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true'); S.chk[t.getAttribute('data-c')]=t.getAttribute('aria-pressed')==='true'; save(); chk(); return}
+ if(t.matches('[data-copy-out]')){var o=$(t.getAttribute('data-copy-out')); copy(o.textContent,t); return}
+});
+function copy(s,btn){var ok=function(){var l=btn.textContent; btn.textContent='คัดลอกแล้ว'; setTimeout(function(){btn.textContent=l},1600)};
+ if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,function(){fallback()}); else fallback();
+ function fallback(){var ta=document.createElement('textarea'); ta.value=s; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');ok()}catch(e){} ta.remove()}}
+function answer(o){var q=o.closest('.quiz'); if(!q||o.disabled)return; var id=q.getAttribute('data-task'),fb=$('.fb',q),ok=o.hasAttribute('data-ok'),slot=q.getAttribute('data-slot');
+ if(slot){var tg=$('[data-serp="'+slot+'"]'); if(tg)tg.textContent=o.getAttribute('data-val')}
+ if(ok){$$('.opt',q).forEach(function(x){x.disabled=true}); o.classList.add('right'); fb.className='fb show ok'; fb.textContent=fb.getAttribute('data-yes'); award(id,o); if(slot)health()}
+ else{o.classList.add('wrong'); o.disabled=true; fb.className='fb show no'; fb.textContent=fb.getAttribute('data-no'); wrong(); if(slot)health(o)}}
+function health(){var qs=$$('[data-slot]'); if(!qs.length)return; var n=qs.filter(function(q){return S.tasks[q.getAttribute('data-task')]}).length,h=20+n*20,r=$('.ring');
+ if(!r)return; $('.fg',r).setAttribute('stroke-dashoffset',100-h); r.classList.toggle('good',h>=100); set('[data-health]',h+'%')}
+function kw(t){var b=t.closest('[data-task]'); $$('.kw button',b).forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')}); t.classList.add('seen');
+ ['v','c','i'].forEach(function(k){var v=+t.getAttribute('data-'+k); $('[data-mf="'+k+'"]',b).style.setProperty('--w',v+'%'); $('[data-m="'+k+'"]',b).textContent=v>66?'สูง':v>33?'กลาง':'ต่ำ'});
+ $('[data-say-out]',b).textContent=t.getAttribute('data-say');
+ var left=$$('.kw button',b).filter(function(x){return !x.classList.contains('seen')}).length; if(!left)award(b.getAttribute('data-task'),t); else talk('ลองอีก '+left+' คำ แล้วเทียบกัน','think')}
+function juice(b,el){if(!b)return; var w=$$('.lrow',b).reduce(function(a,r){return a+($('[data-t="do"]',r).getAttribute('aria-pressed')==='true'?+r.getAttribute('data-w'):0)},0);
+ $('[data-juice]',b).style.setProperty('--w',w+'%'); set('[data-juice-n]',w+'%'); if(w>=100&&el)award(b.getAttribute('data-task'),el)}
+// tooltips
+var tip=null; function hideTip(){if(tip){tip.remove();tip=null}}
+function showTip(t){var same=tip&&tip._f===t; hideTip(); if(same)return; tip=document.createElement('span'); tip.className='tip'; tip.setAttribute('role','tooltip'); tip.textContent=t.getAttribute('data-tip'); tip._f=t; document.body.appendChild(tip); var r=t.getBoundingClientRect(),w=tip.offsetWidth; tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+scrollX))+'px'; tip.style.top=(r.bottom+scrollY+8)+'px'}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip()});
+// filters (library, tools, glossary)
+function filter(id){var root=$('#'+id); if(!root)return; var q=($('[data-q-for="'+id+'"]')||{}).value||''; q=q.trim().toLowerCase();
+ var tabs=$$('.tabs[data-for="'+id+'"]'),keys={}; tabs.forEach(function(g){var on=$('button[aria-pressed=true]',g); keys[g.getAttribute('data-key')]=on?on.getAttribute('data-v'):''});
+ var n=0; $$('[data-item]',root).forEach(function(it){var show=(!q||it.textContent.toLowerCase().indexOf(q)>-1); for(var k in keys)if(keys[k]&&it.getAttribute('data-'+k)!==keys[k])show=false; it.hidden=!show; if(show)n++});
+ set('[data-count="'+id+'"]',n); var em=$('[data-empty="'+id+'"]'); if(em)em.hidden=n>0}
+$$('[data-q-for]').forEach(function(i){i.addEventListener('input',function(){filter(i.getAttribute('data-q-for'))})});
+// readiness checklist
+function chk(){var bs=$$('.chk button'); if(!bs.length)return; var n=bs.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length,p=Math.round(n/bs.length*100);
+ set('[data-chk-n]',n); set('[data-chk-p]',p+'%'); $$('[data-chk-bar]').forEach(function(e){e.style.setProperty('--p',p+'%')});
+ set('[data-chk-say]',p>=90?'พร้อมมาก เหลือแค่ทดสอบใน AI ทุกเดือน':p>=50?'มาได้ครึ่งทางแล้ว เก็บข้อที่เหลือทีละข้อ':'ยังต้องเก็บอีกหลายจุด เริ่มจากข้อที่ทำได้วันนี้')}
+$$('.chk button').forEach(function(b){if(S.chk[b.getAttribute('data-c')])b.setAttribute('aria-pressed','true')}); chk();
+// free tools
+var THW=/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g;
+function glen(s){return s.replace(THW,'').length}
+function lenUI(inp,max,min){var n=glen(inp.value),c=$('[data-len="'+inp.id+'"]'),b=$('[data-lenbar="'+inp.id+'"]'); if(c){c.textContent=n+' / '+max; c.className='c '+(n>max||(min&&n&&n<min)?'bad':(n?'ok':''))} if(b){b.style.setProperty('--p',Math.min(100,n/max*100)+'%'); b.classList.toggle('bad',n>max)} return n}
+var st=$('#t-title'),sd=$('#t-desc'),su=$('#t-url'),sk=$('#t-kw');
+function serp(){if(!st)return; var tn=lenUI(st,60,30),dn=lenUI(sd,160,50),k=(sk.value||'').trim().toLowerCase(),t=st.value.trim(),d=sd.value.trim(),u=(su.value||'').trim()||'example.com';
+ set('[data-sp="t"]',t||'ชื่อหน้าของคุณจะแสดงตรงนี้'); set('[data-sp="d"]',d||'คำอธิบายหน้าจะแสดงตรงนี้ ถ้าไม่เขียน Google จะดึงข้อความในหน้ามาแสดงเอง'); set('[data-sp="u"]',u.replace(/^https?:\/\//,''));
+ var tips=[];
+ tips.push([tn>=30&&tn<=60,tn?(tn>60?'ชื่อหน้ายาว '+tn+' ตัวอักษร อาจถูกตัดท้าย ลองให้เหลือไม่เกิน 60':(tn<30?'ชื่อหน้าสั้นไป ใส่จุดเด่นหรือชื่อแบรนด์เพิ่มได้':'ความยาวชื่อหน้าพอดี')):'ยังไม่ได้ใส่ชื่อหน้า']);
+ tips.push([dn>=50&&dn<=160,dn?(dn>160?'คำอธิบายยาว '+dn+' ตัวอักษร อาจถูกตัด':(dn<50?'คำอธิบายสั้นไป บอกประโยชน์และชวนให้กดเพิ่มได้':'ความยาวคำอธิบายพอดี')):'ยังไม่ได้ใส่คำอธิบาย']);
+ if(k){var p=t.toLowerCase().indexOf(k); tips.push([p>-1&&p<=20,p<0?'ชื่อหน้ายังไม่มีคีย์เวิร์ด "'+k+'"':(p>20?'คีย์เวิร์ดอยู่ท้ายชื่อหน้า ลองย้ายมาไว้ช่วงต้น':'คีย์เวิร์ดอยู่ช่วงต้นของชื่อหน้า ดีมาก')]); tips.push([d.toLowerCase().indexOf(k)>-1,d.toLowerCase().indexOf(k)>-1?'คำอธิบายมีคีย์เวิร์ด Google มักทำตัวหนาให้':'ลองใส่คีย์เวิร์ดในคำอธิบายด้วย'])}
+ var ul=$('[data-sp-tips]'); ul.innerHTML=''; tips.forEach(function(x){var li=document.createElement('li'); if(!x[0])li.className='no'; li.textContent=x[1]; ul.appendChild(li)})}
+[st,sd,su,sk].forEach(function(i){if(i)i.addEventListener('input',serp)}); serp();
+// slug
+var sl=$('#t-slug'); function slug(){if(!sl)return; var v=sl.value.trim().toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9\u0E00-\u0E7F]+/g,'-').replace(/^-+|-+$/g,'').replace(/-{2,}/g,'-'); var th=/[\u0E00-\u0E7F]/.test(v);
+ set('#slug-out',v?'/'+v+'/':'/your-page/'); set('[data-slug-note]',th?'มีตัวอักษรไทยใน URL ใช้ได้ แต่เวลาแชร์ลิงก์จะยาวเป็นรหัส % แนะนำให้ใช้คำอังกฤษหรือคำอ่าน เช่น seo-kue-arai':'URL สั้น อ่านรู้เรื่อง ใช้ขีดกลางคั่นคำ')}
+if(sl){sl.addEventListener('input',slug);slug()}
+// faq schema
+var fq=$('#t-faq'); function faq(){if(!fq)return; var rows=fq.value.split(/\n\s*\n/).map(function(b){var l=b.trim().split('\n');return {q:(l.shift()||'').replace(/^(ถาม|q)\s*[:：]\s*/i,'').trim(),a:l.join(' ').replace(/^(ตอบ|a)\s*[:：]\s*/i,'').trim()}}).filter(function(x){return x.q&&x.a});
+ var o={"@context":"https://schema.org","@type":"FAQPage","mainEntity":rows.map(function(x){return {"@type":"Question","name":x.q,"acceptedAnswer":{"@type":"Answer","text":x.a}}})};
+ set('#faq-out','<script type="application/ld+json">\n'+JSON.stringify(o,null,2)+'\n<\/script>'); set('[data-faq-n]',rows.length)}
+if(fq){fq.addEventListener('input',faq);faq()}
+// intent sorter
+var ki=$('#t-intent'); var RULES=[['ซื้อ',/(ซื้อ|ราคา|โปร|ส่วนลด|ส่งฟรี|สั่ง|จอง|ใกล้ฉัน|ใกล้ๆ|เปิดกี่โมง|buy|price|order|book|near me)/i],['เปรียบเทียบ',/(ดีไหม|ไหนดี|ยี่ห้อไหน|อันไหนดี|ต่างกัน|เทียบ|รีวิว|ที่สุด|แนะนำ|vs|best|review|top)/i],['หาข้อมูล',/(คืออะไร|วิธี|ทำไม|อย่างไร|ยังไง|เท่าไร|กี่|what|how|why|guide)/i]];
+function intent(){if(!ki)return; var out={'ซื้อ':[],'เปรียบเทียบ':[],'หาข้อมูล':[],'ยังไม่แน่ใจ':[]}; ki.value.split('\n').map(function(s){return s.trim()}).filter(Boolean).forEach(function(k){for(var i=0;i<RULES.length;i++)if(RULES[i][1].test(k)){out[RULES[i][0]].push(k);return} out['ยังไม่แน่ใจ'].push(k)});
+ var box=$('#intent-out'); box.innerHTML=''; Object.keys(out).forEach(function(g){var d=document.createElement('div'); d.className='box'; d.style.boxShadow='var(--sh2)'; var h=document.createElement('h3'); h.style.fontSize='17px'; h.textContent=g+' ('+out[g].length+')'; d.appendChild(h); var p=document.createElement('p'); p.className='small muted'; p.textContent={'ซื้อ':'ตอบด้วยหน้าสินค้า หน้าบริการ หรือหน้าจอง','เปรียบเทียบ':'ตอบด้วยหน้ารีวิวหรือหน้าเปรียบเทียบ','หาข้อมูล':'ตอบด้วยบทความหรือคู่มือ','ยังไม่แน่ใจ':'ลองค้นใน Google แล้วดูว่าหน้าที่ติดอันดับเป็นแบบไหน'}[g]; d.appendChild(p); var ul=document.createElement('ul'); ul.style.margin='8px 0 0'; ul.style.paddingLeft='20px'; out[g].forEach(function(k){var li=document.createElement('li'); li.textContent=k; ul.appendChild(li)}); d.appendChild(ul); box.appendChild(d)})}
+if(ki){ki.addEventListener('input',intent);intent()}
+// certificate
+var nm=$('#cname'),outn=$('[data-cert-name]'),msg=$('[data-cert-msg]'),prev=$('[data-cert-img]');
+if(nm){nm.value=S.name||''; if(S.name&&outn)outn.textContent=S.name; nm.addEventListener('input',function(){S.name=nm.value.trim().slice(0,40); save(); if(outn)outn.textContent=S.name||'ชื่อของคุณ'; render()})}
+function drawCert(){var c=document.createElement('canvas'); c.width=1200; c.height=840; var g=c.getContext('2d');
+ g.fillStyle='#FAF9F6'; g.fillRect(0,0,1200,840); g.fillStyle='#1E1E1E'; rr(g,72,72,1068,708,40); g.fill(); g.fillStyle='#FFFFFF'; rr(g,60,60,1068,708,40); g.fill(); g.lineWidth=6; g.strokeStyle='#1E1E1E'; g.stroke();
+ g.setLineDash([10,10]); g.lineWidth=3; g.strokeStyle='rgba(30,30,30,.35)'; rr(g,84,84,1020,660,28); g.stroke(); g.setLineDash([]);
+ g.fillStyle='#C8F25A'; g.beginPath(); g.arc(600,200,72,0,7); g.fill(); g.lineWidth=6; g.strokeStyle='#1E1E1E'; g.stroke();
+ g.fillStyle='#1E1E1E'; g.textAlign='center'; g.font='700 38px "Space Grotesk",Anuphan,sans-serif'; g.fillText('SEO',600,192); g.fillText('101',600,234);
+ g.font='700 62px "Space Grotesk",Anuphan,sans-serif'; g.fillText('SEO 101 Master',600,358);
+ g.font='500 30px Anuphan,sans-serif'; g.fillStyle='#4A4843'; g.fillText('ใบประกาศนี้มอบให้',600,420);
+ g.fillStyle='#1E1E1E'; g.font='700 60px Anuphan,sans-serif'; g.fillText(S.name||'',600,500); g.fillRect(330,526,540,5);
+ g.font='500 28px Anuphan,sans-serif'; g.fillStyle='#4A4843'; g.fillText('ผ่าน SEO 101: ผจญภัยโลกการค้นหา ครบ 4 ด่าน 360 XP',600,590);
+ g.fillStyle='#1E1E1E'; g.font='700 28px "Space Grotesk",Anuphan,sans-serif'; g.fillText('mickeyseo · '+new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'}),600,670); return c}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+var dl=$('[data-cert-dl]'); if(dl)dl.addEventListener('click',function(){var c=drawCert(),u=c.toDataURL('image/png'); if(prev){prev.src=u; prev.hidden=false}
+ var a=document.createElement('a'); a.href=u; a.download='seo101-master.png'; document.body.appendChild(a); a.click(); a.remove(); if(msg)msg.textContent='สร้างใบประกาศแล้ว ถ้าไฟล์ไม่ดาวน์โหลดเอง กดค้างที่รูปด้านล่างเพื่อบันทึก'});
+var cp=$('[data-cert-copy]'); if(cp)cp.addEventListener('click',function(){copy((S.name||'ฉัน')+' เรียนจบ SEO 101: ผจญภัยโลกการค้นหา ครบ 4 ด่านแล้ว เรียนฟรีที่ '+location.origin+location.pathname.replace(/certificate\/.*$/,''),cp)});
+if(document.fonts&&document.fonts.load){document.fonts.load('700 20px Anuphan');document.fonts.load('700 20px "Space Grotesk"')}
+health(); render(); $$('.tabs').forEach(function(g){filter(g.getAttribute('data-for'))}); $$('[data-q-for]').forEach(function(i){filter(i.getAttribute('data-q-for'))});
+var lv=document.body.getAttribute('data-level'); if(lv){lv=+lv; if(lvDone(lv))talk('ด่านนี้ผ่านแล้ว เล่นทวนได้ หรือไปด่านถัดไปเลยก็ได้','happy'); else if(lvXp(lv))talk('กลับมาแล้ว! เก็บ XP ที่เหลือในด่านนี้กันต่อ','happy')}
+else if(say&&xp()){talk(done()>=4?'ผ่านครบแล้ว! อย่าลืมรับใบประกาศนะ':'กลับมาแล้ว! ตอนนี้มี '+xp()+' XP ไปเล่นด่านที่ '+next()+' กันต่อ','happy')}
+set('[data-y]',new Date().getFullYear());
+})();

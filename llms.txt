@@ -8,6 +8,10 @@
 - [บทที่ 2: Keyword Research สำหรับมือใหม่](https://mickeykit8-spec.github.io/seo-101/keyword-research/)
 - [บทที่ 3: On-Page SEO: Title, Meta, H1 และ Alt](https://mickeykit8-spec.github.io/seo-101/on-page-seo/)
 - [บทที่ 4: Backlink, Dofollow และ Nofollow](https://mickeykit8-spec.github.io/seo-101/backlink-dofollow-nofollow/)
+- [คลังความรู้ SEO 12 คู่มือ](https://mickeykit8-spec.github.io/library/)
+- [เครื่องมือ SEO ฟรี: ตรวจ Title/Meta, แยก Search Intent, FAQ Schema, URL](https://mickeykit8-spec.github.io/tools/)
+- [คลังศัพท์ SEO ภาษาไทย](https://mickeykit8-spec.github.io/glossary/)
+- [AIO, AEO และ GEO พร้อมเช็กลิสต์ 10 ข้อ](https://mickeykit8-spec.github.io/seo-101/aio-geo/)
 
 ## Services
 - [Monthly SEO, AEO and GEO package (THB 20,000/month excl. VAT for 6 months, paid monthly, leave early with 1 month's notice, tax invoice available: 60 articles, 5 topic hubs, technical SEO, AI visibility tracking)](https://mickeykit8-spec.github.io/seo-services/)
