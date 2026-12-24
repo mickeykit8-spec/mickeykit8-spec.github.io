@@ -490,3 +490,13 @@ h1,h2,h3{text-wrap:balance}
 .lrow .fixed{justify-self:start;padding:6px 14px;border:2px dashed var(--ink);border-radius:999px;font-weight:700;font-size:14.5px;background:#fff}
 @media (max-width:759px){.lv-band{grid-template-columns:1fr auto;padding:18px}.lv-band .mascot{width:76px;height:76px;align-self:start}.lv-band>div{grid-column:1}.lv-band p{font-size:15.5px}}
 .win .card .note{font-size:14px;color:var(--ink2);margin-top:4px}
+
+/* round 3 fixes */
+.task.won .th .x{font-size:0}
+.task.won .th .x::after{content:"ได้ XP แล้ว ✓";font-size:13.5px}
+.serp.wrap2 .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (max-width:759px){.lv-band .mascot{display:none}.lv-band{grid-template-columns:1fr}}
+.qc .ft{flex-direction:column;align-items:stretch;gap:8px}
+.qc .ft .btn{width:100%}
+.qc .ft .link{text-align:center;order:2}
+.replay{background:transparent;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:15px}
