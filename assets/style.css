@@ -824,3 +824,16 @@ h1,h2,h3{text-wrap:pretty}
 .win-ith .ith-a,.win-ith .ith-b{display:flex;flex-direction:column;gap:14px}
 .win-ith .ith-b{flex:1}
 @media (min-width:900px){.win-ith{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 56px;align-items:start}.win-ith .ith-b{padding-top:6px}.win-ith .pubs-box{border-top:0;padding-top:0}.win-ith .pubs{font-size:17px;gap:8px 22px}}
+
+/* AI search result card */
+.ai-bars{margin:0;display:flex;flex-direction:column;gap:18px}
+.ab-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px;font-size:15px}
+.ab-h span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.ab-bar{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:8px;margin-top:4px}
+.ab-l{font-size:12.5px;color:var(--muted)}
+.ab-bar i{display:block;height:10px;border-radius:5px;min-width:6px}
+.ab-bar .was{background:var(--line)}
+.ab-bar .now{background:var(--accent)}
+.win-ai .ai-a,.win-ai .ai-b{display:flex;flex-direction:column;gap:14px}
+.win-ai .ai-b{flex:1}
+@media (min-width:900px){.win-ai{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 56px;align-items:start}.win-ai .ai-b{padding-top:8px}}
