@@ -62,11 +62,11 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(functio
 function lvOf(id){for(var l in TASKS)if(id in TASKS[l])return +l;return 0}
 function award(id,el){
  if(S.tasks[id]){if(REPLAY){var tk=$('[data-task="'+id+'"]'); if(tk)tk.classList.add('won'); talk('ถูกต้อง! (XP ข้อนี้ได้ไปแล้ว)','happy'); render(); var all=$$('[data-task]').filter(function(x){return !!TASKS[lvOf(x.getAttribute('data-task'))]}); if(all.length&&all.every(function(x){return x.classList.contains('won')})){REPLAY=false; document.body.classList.remove('replaying'); confetti(90); render(); talk('ทวนครบทั้งด่านอีกรอบแล้ว เก่งมาก!','happy')}}return} var l=lvOf(id),n=TASKS[l][id]; S.tasks[id]=1; bump(); save(); floatXp(n,el); confetti(26);
- if(lvDone(l)){confetti(120); setTimeout(function(){win(l)},700); talk(done()>=4?'ผ่านครบทั้ง 4 ด่านแล้ว! ไปรับใบประกาศได้เลย':'ผ่านด่านที่ '+l+' แล้ว เยี่ยมมาก! ต่อด้วยด่านที่ '+next()+' กันเลย','cheer'); var nb=$('[data-next-cta]'); if(nb){nb.classList.add('lime'); nb.focus({preventScroll:true})}}
+ if(lvDone(l)){confetti(120); track('level_complete',{level:l}); setTimeout(function(){win(l)},700); talk(done()>=4?'ผ่านครบทั้ง 4 ด่านแล้ว! ไปรับใบประกาศได้เลย':'ผ่านด่านที่ '+l+' แล้ว เยี่ยมมาก! ต่อด้วยด่านที่ '+next()+' กันเลย','cheer'); var nb=$('[data-next-cta]'); if(nb){nb.classList.add('lime'); nb.focus({preventScroll:true})}}
  else talk(['ถูกต้อง! ไปต่อกันเลย','เก่งมาก ได้ XP เพิ่มแล้ว','ใช่เลย! เหลืออีกนิดเดียว'][Math.floor(Math.random()*3)],'happy');
  render()}
 function win(l){if($('.win'))return; var w=document.createElement('div'); w.className='win'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label','ผ่านด่านที่ '+l);
- var mm=$('.side .mascot')||$('.mascot'); var nn=next(); var nx=nn?'<a class="btn lime" href="'+base+'seo-101/'+URLS[nn]+'/">'+(lvXp(nn)?'เล่นต่อด่านที่ ':'ไปด่านที่ ')+nn+'</a>':'<a class="btn lime" href="'+base+'certificate/">รับใบประกาศ</a>';
+ var mm=$('.side .mascot')||$('.mascot'); var nn=next(); var nx=nn?'<a class="btn lime" href="'+base+'seo-101/'+URLS[nn]+'/">'+(lvXp(nn)?'เล่นต่อด่านที่ ':'ไปด่านที่ ')+nn+'</a>':'<a class="btn lime" href="'+base+'certificate/">รับใบประกาศ</a><a class="btn" href="'+base+'seo-101/your-page/">ด่านพิเศษ: ตรวจเว็บคุณ</a>';
  w.innerHTML='<div class="card"><div class="mm"></div><p class="num" style="font-weight:700">+'+lvMax(l)+' XP</p><h2>ผ่านด่านที่ '+l+' แล้ว!</h2><p>'+(nn?'ผ่านแล้ว '+done()+' จาก 4 ด่าน เหลืออีก '+(4-done())+' ด่าน ก็ได้ใบประกาศ SEO 101 Master':'ครบทั้ง 4 ด่าน 360 XP ไปใส่ชื่อบนใบประกาศกันเลย')+'</p><div class="row">'+nx+'<button type="button" class="btn" data-x>อ่านบทความด่านนี้</button></div></div>';
  if(mm){var k=mm.cloneNode(true); k.removeAttribute('data-live'); k.setAttribute('class','mascot cheer'); $('.mm',w).appendChild(k)}
  document.body.appendChild(w); inert(true); var f=$('a,button',w); if(f)f.focus();
@@ -174,7 +174,7 @@ function drawCert(){var c=document.createElement('canvas'); c.width=1200; c.heig
  g.font='500 28px Anuphan,sans-serif'; g.fillStyle='#4A4843'; g.fillText('ผ่าน SEO 101: ผจญภัยโลกการค้นหา ครบ 4 ด่าน · 360 XP',600,590);
  g.fillStyle='#1E1E1E'; g.font='700 26px Anuphan,sans-serif'; g.fillText('ออกให้เมื่อ '+new Date().toLocaleDateString('th-TH-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'}),600,648); g.font='500 24px Anuphan,sans-serif'; g.fillStyle='#4A4843'; g.fillText('Mickey (Pornparit K.) ที่ปรึกษา SEO · mickeyseo',600,690); return c}
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-var dl=$('[data-cert-dl]'); if(dl)dl.addEventListener('click',function(){var c=drawCert(),u=c.toDataURL('image/png'); if(prev){prev.src=u; prev.hidden=false; var bt=$('[data-cert-dl]'); if(bt){bt.dataset.made=1; bt.lastChild.textContent=' ดาวน์โหลดอีกครั้ง'} var cw=prev.closest('.certw'); if(cw)cw.classList.add('made')}
+var dl=$('[data-cert-dl]'); if(dl)dl.addEventListener('click',function(){var c=drawCert(),u=c.toDataURL('image/png'); if(prev){prev.src=u; prev.hidden=false; track('cert_made'); var bt=$('[data-cert-dl]'); if(bt){bt.dataset.made=1; bt.lastChild.textContent=' ดาวน์โหลดอีกครั้ง'} var cw=prev.closest('.certw'); if(cw)cw.classList.add('made')}
  var a=document.createElement('a'); a.href=u; a.download='seo101-master.png'; document.body.appendChild(a); a.click(); a.remove(); if(msg)msg.textContent='สร้างใบประกาศแล้ว ถ้าไฟล์ไม่ดาวน์โหลดเอง '+(matchMedia('(hover:hover)').matches?'คลิกขวาที่รูปใบประกาศเพื่อบันทึก':'กดค้างที่รูปใบประกาศเพื่อบันทึก')+''});
 var cp=$('[data-cert-copy]'); if(cp)cp.addEventListener('click',function(){copy((S.name||'ฉัน')+' เรียนจบ SEO 101: ผจญภัยโลกการค้นหา ครบ 4 ด่านแล้ว เรียนฟรีที่ '+location.origin+location.pathname.replace(/certificate\/.*$/,''),cp)});
 if(document.fonts&&document.fonts.load){document.fonts.load('700 20px Anuphan');document.fonts.load('700 20px "Space Grotesk"')}
@@ -183,6 +183,43 @@ var lv=document.body.getAttribute('data-level'); if(lv){lv=+lv; if(S.hlv!==lv){S
  var rp=$('[data-replay]'); if(rp){rp.hidden=!lvXp(lv); rp.addEventListener('click',function(){replay(); talk('เริ่มด่านนี้ใหม่แล้ว XP ที่ได้ไปแล้วยังอยู่ครบ','happy',true); var g=$('.box'); if(g)g.scrollIntoView({behavior:still?'auto':'smooth'})})} if(lvDone(lv))talk(next()?'ด่านนี้ผ่านแล้ว เล่นทวนได้ หรือไปด่านที่ '+next()+' ต่อเลยก็ได้':'ผ่านครบทุกด่านแล้ว อย่าลืมรับใบประกาศนะ','happy',true); else if(lvXp(lv))talk('กลับมาแล้ว! เก็บ XP ที่เหลือในด่านนี้กันต่อ','happy',true)}
 else if(say&&xp()){talk(done()>=4?'ผ่านครบแล้ว! อย่าลืมรับใบประกาศนะ':'กลับมาแล้ว! ตอนนี้มี '+xp()+' XP ไปเล่นด่านที่ '+next()+' กันต่อ','happy')}
 set('[data-y]',new Date().getFullYear());
-})();
 
 (function(){var t=document.querySelectorAll('[data-today]');for(var i=0;i<t.length;i++)t[i].textContent=new Date().toLocaleDateString('th-TH-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'})})();
+
+// GA4 learning events (only if analytics is loaded)
+function track(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
+// daily review
+(function(){var R=$('#review'),B=$('#rbank'); if(!R||!B)return; var bank=JSON.parse(B.textContent),t=DK(new Date()); S.rev=S.rev||{};
+ var seed=0; for(var i=0;i<t.length;i++)seed=(seed*31+t.charCodeAt(i))>>>0; var idx=[],n=bank.length; while(idx.length<3){seed=(seed*1103515245+12345)>>>0; var k=(seed>>>8)%n; if(idx.indexOf(k)<0)idx.push(k)}
+ var left=3;
+ idx.forEach(function(k,j){var q=bank[k],d=document.createElement('div'); d.className='task rq'; d.innerHTML='<div class="th"><b>ข้อ '+(j+1)+' จาก 3</b></div><p class="q"></p><div class="opts"></div><p class="fb" role="status"></p>'; $('.q',d).textContent=q.q;
+  q.o.forEach(function(o,m){var b=document.createElement('button'); b.type='button'; b.className='opt'; b.innerHTML='<span class="k">'+'ABC'.charAt(m)+'</span><span></span>'; b.lastChild.textContent=o;
+   b.addEventListener('click',function(){var fb=$('.fb',d); if(m===q.a){$$('.opt',d).forEach(function(x){x.disabled=true}); b.classList.add('right'); fb.className='fb show ok'; fb.textContent=q.e; left--; if(!left)finish()} else {b.classList.add('wrong'); b.disabled=true; fb.className='fb show no'; fb.textContent='ยังไม่ใช่ ลองอีกครั้ง รอบทวนไม่เสียหัวใจ'} fb.setAttribute('tabindex','-1'); try{fb.focus({preventScroll:true})}catch(e){}});
+   $('.opts',d).appendChild(b)}); R.appendChild(d)});
+ function finish(){var first=!S.rev[t]; if(first){S.rev[t]=1; bump(); save(); render(); confetti(70); track('review_done',{streak:S.streak})} set('[data-rev-state]','ทบทวนวันนี้ครบแล้ว วันติดกันตอนนี้ '+S.streak+' วัน พรุ่งนี้มี 3 ข้อใหม่'); toast(first?'ครบ 3 ข้อแล้ว วันติดกัน '+S.streak+' วัน':'ทบทวนครบอีกรอบแล้ว'); $$('.rv-side .mascot').forEach(function(m){m.classList.add('cheer')})}
+ if(S.rev[t])set('[data-rev-state]','วันนี้ทบทวนแล้ว เล่นซ้ำได้ แต่วันติดกันนับวันละครั้ง');
+})();
+$$('[data-rev-home]').forEach(function(e){var t=DK(new Date()); e.textContent=(S.rev&&S.rev[t])?'วันนี้ทบทวนแล้ว พรุ่งนี้มีข้อใหม่':'3 ข้อของวันนี้รออยู่ ใช้เวลาไม่ถึง 2 นาที'});
+// capstone: check your own page
+(function(){var run=$('[data-cap-run]'); if(!run)return; var f=function(id){return $('#'+id)}, ti=f('c-title'),de=f('c-desc');
+ [ti,de].forEach(function(x){x.addEventListener('input',function(){lenUI(ti,60,30); lenUI(de,155,50)})});
+ var last='';
+ run.addEventListener('click',function(){var u=f('c-url').value.trim(),k=f('c-kw').value.trim().toLowerCase(),t=ti.value.trim(),d=de.value.trim(),h=f('c-h1').value.trim(),tn=glen(t),dn=glen(d),R=[],sc=0;
+  function add(ok,pts,good,bad){R.push([ok,ok?good:bad]); if(ok)sc+=pts}
+  add(tn>=30&&tn<=60,20,'Title ยาว '+tn+' ตัวอักษร พอดี',t?'Title ยาว '+tn+' ตัวอักษร ควรอยู่ราว 30–60':'ยังไม่มี Title');
+  add(!!k&&t.toLowerCase().indexOf(k)>=0,15,'Title มีคีย์เวิร์ดหลัก',k?'Title ยังไม่มีคีย์เวิร์ด "'+k+'"':'ใส่คีย์เวิร์ดหลักก่อน แล้วตรวจใหม่');
+  add(dn>=110&&dn<=155,15,'Meta Description ยาว '+dn+' ตัวอักษร พอดี',d?'Meta Description ยาว '+dn+' ตัวอักษร ควรอยู่ราว 110–155':'ยังไม่มี Meta Description Google จะดึงข้อความในหน้ามาแสดงเอง');
+  add(!!k&&d.toLowerCase().indexOf(k)>=0,10,'Meta Description มีคีย์เวิร์ด','Meta Description ยังไม่มีคีย์เวิร์ด');
+  add(!!h&&h!==t,10,'มี H1 และไม่ซ้ำกับ Title ทุกตัวอักษร',h?'H1 เหมือน Title ทุกตัวอักษร ลองเขียนให้ต่างกันเล็กน้อย':'ยังไม่มี H1');
+  add(!!k&&h.toLowerCase().indexOf(k)>=0,10,'H1 มีคีย์เวิร์ด','H1 ยังไม่มีคีย์เวิร์ด');
+  var path=u.replace(/^https?:\/\/[^\/]+/,''); add(/^https:\/\//.test(u)&&path.length<=60&&!/[?=]/.test(path),10,'URL ใช้ https สั้น และอ่านง่าย',u?'URL ควรใช้ https สั้น และไม่มี ?p=':'ยังไม่ได้ใส่ URL');
+  add(f('c-alt').checked,5,'รูปทุกรูปมี Alt Text','ใส่ Alt Text ให้ทุกรูป');
+  add(f('c-gsc').checked,5,'ยืนยันใน Search Console แล้ว','ยืนยันเว็บใน Search Console เพื่อดูว่าหน้าไหนถูกจัดเก็บ');
+  var out=$('[data-cap-out]'); out.hidden=false; set('[data-cap-score]',sc); $('.ring .fg',out).setAttribute('stroke-dashoffset',100-sc); $('.ring',out).classList.toggle('good',sc>=80);
+  var L=$('[data-cap-list]'); L.innerHTML=''; R.sort(function(a,b){return a[0]-b[0]}).forEach(function(r){var li=document.createElement('li'); li.className=r[0]?'ok':'no'; li.textContent=(r[0]?'✓ ':'✗ ')+r[1]; L.appendChild(li)});
+  last='ขอตรวจเว็บฟรีครับ/ค่ะ\nหน้า: '+(u||'-')+'\nคีย์เวิร์ด: '+(k||'-')+'\nคะแนนพื้นฐานจาก SEO 101: '+sc+'/100\nจุดที่ควรแก้: '+(R.filter(function(r){return !r[0]}).map(function(r){return r[1]}).join(' / ')||'ไม่มี');
+  out.scrollIntoView({behavior:still?'auto':'smooth',block:'start'}); S.cap=sc; save(); track('capstone_done',{score:sc})});
+ $('[data-cap-copy]').addEventListener('click',function(){copy(last,this)});
+ $('[data-cap-line]').addEventListener('click',function(){track('contact_click',{method:'line',from:'capstone'})});
+})();
+})();

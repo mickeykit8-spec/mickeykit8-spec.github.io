@@ -530,3 +530,62 @@ body:not([data-level]) .pill.ht{display:none}
 .flip .in{position:relative;display:grid;min-height:200px}
 .flip .f,.flip .b{position:relative;inset:auto;grid-area:1/1}
 @media (prefers-reduced-motion:reduce){.flip .in{display:block}}
+
+/* Crawly v2: poses and expressions */
+.mascot .lid{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:blink 5.2s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.mascot .eyes-h,.mascot .spark,.mascot .drop,.mascot .qm{display:none}
+.mascot.wv .rest{display:none}
+.mascot .arm-l{transform-origin:58px 126px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.mascot .arm-r .rest{transform-origin:142px 132px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.mascot .ant{transform-origin:100px 56px;transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.mascot .tail{transform-origin:134px 176px;animation:flap 2.6s ease-in-out infinite}
+@keyframes flap{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+/* happy: smile eyes, sparkle */
+.mascot.happy .eyes,.mascot.cheer .eyes{display:none}
+.mascot.happy .eyes-h,.mascot.cheer .eyes-h,.mascot.happy .spark,.mascot.cheer .spark{display:block}
+.mascot.happy .spark,.mascot.cheer .spark{transform-origin:100px 80px;animation:twinkle .9s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.4;transform:scale(.9)}to{opacity:1;transform:scale(1.05)}}
+/* cheer: both arms up */
+.mascot.cheer .wave{display:none}
+.mascot.cheer .rest{display:block;transform:rotate(-112deg)}
+.mascot.cheer .arm-l{transform:rotate(78deg)}
+.mascot.cheer .ant{animation:wig .35s ease-in-out 4}
+@keyframes wig{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
+/* think: head tilt, question mark */
+.mascot.think .qm{display:block;animation:hop .9s ease-in-out infinite}
+.mascot.think .body{animation:none;transform:rotate(-5deg);transform-origin:100px 180px}
+.mascot.think .ant{transform:rotate(8deg)}
+.mascot.think .wave{display:none}
+.mascot.think .rest{display:block;transform:rotate(-150deg) translate(-4px,6px)}
+/* sad: droopy antenna, sweat drop, arms down */
+.mascot.sad .drop{display:block}
+.mascot.sad .ant{transform:rotate(-28deg)}
+.mascot.sad .blush{opacity:.2}
+.mascot.sad .wave{display:none}
+.mascot.sad .rest{display:block;transform:rotate(18deg)}
+.mascot.sad .arm-l{transform:rotate(-18deg)}
+.mascot.sad .ping{animation:none;fill:#D9E6B5}
+@media (prefers-reduced-motion:reduce){.mascot .lid{display:none}}
+
+/* daily review, bonus level */
+.xtra{display:grid;gap:14px;margin-top:22px}
+@media (min-width:760px){.xtra{grid-template-columns:1fr 1fr}}
+.xc{display:flex;align-items:center;gap:14px;padding:16px 18px;border:2px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:var(--sh2);color:var(--ink);text-decoration:none;transition:transform .14s}
+.xc:hover{transform:translate(-2px,-2px)}
+.xc>span:nth-child(2){flex:1;display:grid;gap:2px}
+.xc .xi{width:44px;height:44px;flex:none;display:grid;place-items:center;border:2px solid var(--ink);border-radius:12px;background:var(--lime)}
+.xc+.xc .xi{background:var(--coral)}
+.xc svg{width:22px;height:22px}
+.cols2{display:grid;gap:20px;align-items:start}
+@media (min-width:960px){.cols2{grid-template-columns:minmax(0,1fr) 300px}.rv-side{position:sticky;top:90px}}
+.rv-side{text-align:center}.rv-side .mascot{width:96px;height:96px}
+.rv-top{margin-bottom:14px}
+#review .task{margin-top:14px}
+.tick{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600}
+.tick input{width:22px;height:22px;accent-color:var(--cobalt)}
+.cap-out{margin-top:16px}
+.cap-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.cap-list li{padding:10px 12px;border:2px solid var(--ink);border-radius:12px;font-weight:600}
+.cap-list li.no{background:var(--coral2)}.cap-list li.ok{background:var(--lime2)}
+.lsave{margin-top:16px;display:grid;gap:8px}
