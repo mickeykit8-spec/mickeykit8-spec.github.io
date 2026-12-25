@@ -770,7 +770,7 @@ h1,h2,h3{text-wrap:pretty}
 @media (max-width:420px){.mail-line .ml-label{display:none}.mail-line{flex-wrap:nowrap}.mail-line a{font-size:15px}}
 @media (min-width:860px){.cta{align-items:center}}
 
-/* THAT IS ITH case card */
+/* Case card */
 .win .did{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
 .win .did li{position:relative;padding-left:20px}
 .win .did li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--aqua)}
