@@ -30,6 +30,7 @@
 - [What is AI Overview and how to get cited (Thai)](https://mickeykit8-spec.github.io/blog/ai-overview-kue-arai/)
 - [What is a backlink, good vs risky (Thai)](https://mickeykit8-spec.github.io/blog/backlink-kue-arai/)
 - [ทำ SEO ราคาเท่าไหร่ในไทย](https://mickeykit8-spec.github.io/blog/seo-raka/)
+- [ที่ปรึกษา SEO กับบริษัทรับทำ SEO เลือกแบบไหนดี](https://mickeykit8-spec.github.io/blog/seo-consultant-vs-agency/)
 - [AEO คืออะไร (Answer Engine Optimization)](https://mickeykit8-spec.github.io/blog/aeo-kue-arai/)
 - [GEO คืออะไร (Generative Engine Optimization)](https://mickeykit8-spec.github.io/blog/geo-kue-arai/)
 - [SEO vs AEO vs GEO ต่างกันอย่างไร](https://mickeykit8-spec.github.io/blog/seo-aeo-geo-tang-kan/)
